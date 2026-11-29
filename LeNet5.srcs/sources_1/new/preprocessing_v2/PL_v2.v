@@ -1,18 +1,22 @@
 /**
  * @file PL_v2.v
  * @brief 集成纯Verilog图像预处理与LeNet分类网络。
- * @details 固定DDR中的RGB888图片经64-bit AXI读取，转换为28x28灰度行后送入LeNet。
- *          顶层仅连接子模块，外部输入握手表示整帧请求，输出握手表示分类结果确认。
+ * @details 参数头和DDR环形行缓冲中的RGB888数据经64-bit AXI读取，
+ *          转换为28x28灰度行后送入LeNet。顶层仅连接子模块，
+ *          外部输入握手表示整帧请求，输出握手表示分类结果确认。
  * @note 预处理输出固定为28列、13-bit、单通道，对应参数须保持
  *       LINE_LEN=28、QUANT_SIZE=13、CHANNEL_I_1=1；分类网络沿用10类配置。
  */
 module PL_v2 #(
     /**
-     * @name DDR地址参数
-     * @brief 参数头与图片共用固定基址，图片从基址加16字节开始。
+     * @name DDR环形行缓冲参数
+     * @brief 参数头和行槽基址均须8字节对齐；槽跨度和环深须与PS保持一致。
      * @{
      */
-    parameter [31:0] DDR_BASE_ADDR = 32'h1000_0000,
+    parameter [31:0]  DDR_BASE_ADDR   = 32'h1000_0000,
+    parameter [31:0]  D_CACHE_BASE    = 32'h1000_1000,
+    parameter [31:0]  ROW_SLOT_STRIDE = 32'd5760,
+    parameter integer ROW_RING_DEPTH  = 8,
     /** @} */
 
     /**
@@ -64,6 +68,16 @@ module PL_v2 #(
      */
     input              I_data_valid,
     output             I_data_ready,
+    /** @} */
+
+    /**
+     * @name 行生产消费接口
+     * @brief produced_row由PS发布，consumed_row返回PL已释放的源图行数。
+     * @details 两个计数器均为当前帧内从0开始的单调行计数，不是物理槽号。
+     * @{
+     */
+    input      [31:0]  produced_row,
+    output     [31:0]  consumed_row,
     /** @} */
 
     /**
@@ -179,16 +193,22 @@ wire [404:0] lenet_dbg_bus;
 /** @} */
 
 /**
- * @brief 将固定DDR图片预处理为28行灰度数据，AXI各通道按名称直接透传。
- * @details 图像行输出接收LeNet背压，整帧请求由预处理控制器独立管理。
+ * @brief 将DDR环形行缓冲中的图片预处理为28行灰度数据。
+ * @details AXI各通道按名称直接透传；图像行输出接收LeNet背压，
+ *          PS发布produced_row，预处理控制器接收整帧请求并更新consumed_row。
  */
 preprocessing_v2 #(
-    .DDR_BASE_ADDR(DDR_BASE_ADDR)
+    .DDR_BASE_ADDR  (DDR_BASE_ADDR),
+    .D_CACHE_BASE   (D_CACHE_BASE),
+    .ROW_SLOT_STRIDE(ROW_SLOT_STRIDE),
+    .ROW_RING_DEPTH (ROW_RING_DEPTH)
 ) u_preprocessing_v2 (
     .clk              (clk),
     .rstn             (rstn),
     .I_data_valid     (I_data_valid),
     .I_data_ready     (I_data_ready),
+    .produced_row     (produced_row),
+    .consumed_row     (consumed_row), ///< PL释放行槽后将最新消费计数返回PS。
     .DATA_LINE        (image_data),
     .O_data_valid     (image_data_valid),
     .O_data_ready     (image_data_ready), ///< LeNet的输入ready反向控制预处理行输出。

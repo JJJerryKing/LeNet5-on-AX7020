@@ -1,17 +1,25 @@
 /**
  * @file preprocessing_v2.v
- * @brief 从固定DDR地址读取RGB888图片，预处理后向LeNet逐行输出。
- * @details 参数头读取、图片读取和流水线排空共使用5个状态。
- *          参数头首拍锁存尺寸，末拍握手时同时配置最近邻模块。
- * @note PS须保证28 < width <= 1920、28 < height <= 1080，
- *       启动前刷新DDR缓存，处理期间保持参数和图片不变。
+ * @brief 从DDR环形行缓冲读取RGB888图片，预处理后向LeNet逐行输出。
+ * @details 参数头只读取一次；图片按源图行读取，并通过生产、消费计数器
+ *          在PS写入和PL处理之间传递行槽所有权。
+ * @note PS须保证28 <= width <= 1920、28 <= height <= 1080，
+ *       启动前写入并刷新参数头，发布produced_row前刷新对应行槽；
+ *       缓存维护和内存屏障须在启动或发布操作前完成。
  * @note aq_axi_master_v2通过本地读命令和64-bit数据流接口连接本控制器。
  */
 module preprocessing_v2 #(
     /**
-     * @brief DDR固定基址，须8字节对齐；前16字节为参数头，随后为RGB888。
+     * @name DDR环形行缓冲参数
+     * @brief 参数头和行槽基址均须8字节对齐；槽跨度须容纳最大RGB888行
+     *        且为8字节的整数倍，环深须大于0。
+     * @{
      */
-    parameter [31:0] DDR_BASE_ADDR = 32'h1000_0000
+    parameter [31:0]  DDR_BASE_ADDR   = 32'h1000_0000,
+    parameter [31:0]  D_CACHE_BASE    = 32'h1000_1000,
+    parameter [31:0]  ROW_SLOT_STRIDE = 32'd5760,
+    parameter integer ROW_RING_DEPTH  = 8
+    /** @} */
 )(
     /**
      * @name 时钟与复位接口
@@ -24,11 +32,21 @@ module preprocessing_v2 #(
 
     /**
      * @name 整帧请求接口
-     * @brief I_data_valid与I_data_ready同时为高时接受固定DDR地址中的一帧。
+     * @brief I_data_valid与I_data_ready同时为高时接受一帧配置请求。
      * @{
      */
     input              I_data_valid,
     output             I_data_ready,
+    /** @} */
+
+    /**
+     * @name 行生产消费接口
+     * @brief produced_row由PS发布，consumed_row在PL释放一个行槽后递增。
+     * @details 两个计数器均为当前帧内从0开始的单调行计数，不是物理槽号。
+     * @{
+     */
+    input      [31:0]  produced_row,
+    output reg [31:0]  consumed_row,
     /** @} */
 
     /**
@@ -114,15 +132,18 @@ module preprocessing_v2 #(
 );
 
 /**
- * @name 整帧处理状态
- * @brief 参数头接收兼顾最近邻配置，图片处理兼顾流水线排空。
+ * @name 行级处理状态
+ * @brief 参数头配置一次；每个源图行分别等待、读取和排空。
  * @{
  */
-localparam S_IDLE     = 3'd0;
-localparam S_HDR_CMD  = 3'd1;
-localparam S_HDR_DATA = 3'd2;
-localparam S_IMG_CMD  = 3'd3;
-localparam S_RUN      = 3'd4;
+localparam S_IDLE       = 3'd0;
+localparam S_HDR_CMD    = 3'd1;
+localparam S_HDR_DATA   = 3'd2;
+localparam S_WAIT_ROW   = 3'd3;
+localparam S_ROW_CMD    = 3'd4;
+localparam S_ROW_STREAM = 3'd5;
+localparam S_ROW_DRAIN  = 3'd6;
+localparam S_FRAME_END  = 3'd7;
 reg [2:0] state;
 /** @} */
 
@@ -136,19 +157,11 @@ reg [31:0] src_height;
 /** @} */
 
 /**
- * @name 图片读完成记录
- * @brief 保存读完成脉冲，等待解包和最近邻模块排空。
- * @{
- */
-reg rd_done_seen;
-/** @} */
-
-/**
  * @name AXI Master本地读接口
  * @brief 命令长度以字节计；rd_last标记整条命令末拍，而非单个突发末拍。
  * @{
  */
-wire [31:0] img_bytes;
+wire [31:0] row_addr;
 wire [31:0] rd_cmd_addr;
 wire [31:0] rd_cmd_bytes;
 wire        rd_cmd_valid;
@@ -175,22 +188,28 @@ wire        gray_cfg_ready;
 /** @} */
 
 /**
- * @brief 按当前阶段生成读命令及返回数据接收条件。
- * @details 参数头固定16字节，合法最大图片为6220800字节，长度用32-bit保存。
- *          参数头末拍与最近邻配置同步握手，省去独立配置状态和头部计数器。
+ * @brief 计算当前消费计数对应的DDR行槽地址。
+ * @details 计数器对环深取模后乘固定槽跨度，保证行槽地址不会随图片宽度变化。
  */
-assign I_data_ready = rstn && (state == S_IDLE);
-assign img_bytes    = src_width * src_height * 32'd3;
-assign rd_cmd_valid = rstn && ((state == S_HDR_CMD) || (state == S_IMG_CMD));
-assign rd_cmd_addr  = (state == S_HDR_CMD) ? DDR_BASE_ADDR : DDR_BASE_ADDR + 32'd16;
-assign rd_cmd_bytes = (state == S_HDR_CMD) ? 32'd16 : img_bytes;
-assign rd_ready     = rstn &&
-                      ((state == S_HDR_DATA) ? (!rd_last || gray_cfg_ready) :
-                       (state == S_RUN) ? unpack_ready : 1'b0); ///< 头部末拍等待配置就绪，图片数据接受解包器背压。
+assign row_addr = D_CACHE_BASE +
+                  (consumed_row % ROW_RING_DEPTH) * ROW_SLOT_STRIDE; ///< 行槽地址在整条读命令期间保持不变。
 
 /**
- * @brief 推进整帧读取与处理阶段。
- * @details S_RUN在AXI读完后继续等待已缓存数据处理完成，不设独立排空状态。
+ * @brief 按当前阶段生成参数头或源图行读命令。
+ * @details 参数头固定16字节；每条行命令只读取src_width乘3个有效字节。
+ *          参数头末拍与最近邻配置同步握手，行数据接受解包器背压。
+ */
+assign I_data_ready = rstn && (state == S_IDLE);
+assign rd_cmd_valid = rstn && ((state == S_HDR_CMD) || (state == S_ROW_CMD));
+assign rd_cmd_addr  = (state == S_HDR_CMD) ? DDR_BASE_ADDR : row_addr;
+assign rd_cmd_bytes = (state == S_HDR_CMD) ? 32'd16 : src_width * 32'd3;
+assign rd_ready     = rstn &&
+                      ((state == S_HDR_DATA) ? (!rd_last || gray_cfg_ready) :
+                       (state == S_ROW_STREAM) ? unpack_ready : 1'b0); ///< 头部末拍等待配置就绪，行数据接受解包器背压。
+
+/**
+ * @brief 推进行级读取和帧结束状态。
+ * @details 无可消费行时停在S_WAIT_ROW；最后一行排空后等待最近邻模块结束本帧。
  */
 always @(posedge clk) begin
     if (!rstn) begin
@@ -207,15 +226,29 @@ always @(posedge clk) begin
             end
             S_HDR_DATA: begin
                 if (rd_valid && rd_ready && rd_last)
-                    state <= S_IMG_CMD; ///< 参数头末拍与最近邻配置在同一时钟沿完成。
+                    state <= S_WAIT_ROW; ///< 参数头末拍与最近邻配置在同一时钟沿完成。
             end
-            S_IMG_CMD: begin
+            S_WAIT_ROW: begin
+                if (consumed_row == src_height)
+                    state <= S_FRAME_END; ///< 全部源图行已释放，不再发起新的DDR读取。
+                else if (produced_row != consumed_row)
+                    state <= S_ROW_CMD;
+            end
+            S_ROW_CMD: begin
                 if (rd_cmd_valid && rd_cmd_ready)
-                    state <= S_RUN;
+                    state <= S_ROW_STREAM;
             end
-            S_RUN: begin
-                if (rd_done_seen && unpack_empty && gray_cfg_ready)
-                    state <= S_IDLE; ///< 读命令结束且全部源像素处理完成后接受下一帧。
+            S_ROW_STREAM: begin
+                if (rd_done)
+                    state <= S_ROW_DRAIN; ///< AXI末拍完成后继续等待解包器释放该行全部字节。
+            end
+            S_ROW_DRAIN: begin
+                if (unpack_empty)
+                    state <= S_WAIT_ROW;
+            end
+            S_FRAME_END: begin
+                if (gray_cfg_ready)
+                    state <= S_IDLE; ///< 最近邻模块结束本帧后才允许接受下一次配置。
             end
         endcase
     end
@@ -236,16 +269,17 @@ always @(posedge clk) begin
 end
 
 /**
- * @brief 记录图片读完成脉冲，图片命令提交阶段清除旧记录。
- * @details AXI读完不代表缓存排空，记录保持到下一次图片读取。
+ * @brief 维护当前帧已经释放的源图行数。
+ * @details 空闲时等待PS将生产计数清零，再清零消费计数；
+ *          AXI读完且解包器排空后释放当前消费槽。
  */
 always @(posedge clk) begin
     if (!rstn)
-        rd_done_seen <= 1'b0;
-    else if (state == S_IMG_CMD)
-        rd_done_seen <= 1'b0; ///< 排除参数头读取及上一帧留下的完成状态。
-    else if ((state == S_RUN) && rd_done)
-        rd_done_seen <= 1'b1;
+        consumed_row <= 32'd0;
+    else if ((state == S_IDLE) && (produced_row == 32'd0))
+        consumed_row <= 32'd0; ///< PS清零生产计数后建立下一帧的计数关系。
+    else if ((state == S_ROW_DRAIN) && unpack_empty)
+        consumed_row <= consumed_row + 32'd1; ///< 该行已离开DDR和解包缓存，PS可以复用对应槽。
 end
 
 /**
@@ -319,7 +353,7 @@ axi64_rgb888_unpack_v2 u_unpack (
     .rstn         (rstn),
     .DATA_IN      (rd_data),
     .I_data_keep  (rd_keep),
-    .I_data_valid ((state == S_RUN) && rd_valid),
+    .I_data_valid ((state == S_ROW_STREAM) && rd_valid),
     .I_data_ready (unpack_ready),
     .DATA_RGB     (rgb_data),
     .O_data_valid (rgb_valid),

@@ -3,7 +3,7 @@
  * @brief 将RGB888像素流按最近邻缩小为28x28灰度图，逐行输出。
  * @details 使用商余数递推生成源采样坐标，不保存坐标表。
  *          每行缓存28个13-bit像素，行输出阻塞时停止接收源像素。
- * @note 上层须保证28 < src_width <= 1920、28 < src_height <= 1080。
+ * @note 上层须保证28 <= src_width <= 1920、28 <= src_height <= 1080。
  *       每帧输入须按行提供src_width * src_height个像素，无行间填充。
  */
 module nearest_gray_v2 (
