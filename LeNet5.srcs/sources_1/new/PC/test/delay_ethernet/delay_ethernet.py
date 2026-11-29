@@ -16,7 +16,7 @@ UART_PORT = "COM4"
 BAUD_RATE = 115200
 TRIALS = 100
 PC_DIR = Path(__file__).resolve().parents[2]
-RESULT_DIR = Path(__file__).with_name("resize_and_gray_v5")
+RESULT_DIR = Path(__file__).with_name("resize_and_gray_v6")
 
 
 def receive_timing(uart, timings, stop):
