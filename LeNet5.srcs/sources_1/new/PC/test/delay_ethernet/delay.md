@@ -20,6 +20,14 @@
 
 7.resize_and_gray_v6对preprocessing模块使用verilog重构，替换了原来的HLS ip核；使用相同的tcp接收窗口65535字节测试发现报文大量重发，原因在于旧版lwip的网口驱动中dma把报文写进ddr时没有设置cpu缓存失效，导致cpu读取旧数据。
 
+/D:/Users/hjx91/Project/FPGA/AX7020/LeNet5/LeNet5.sdk/v2/PS_Ethernet_bsp/ps7_cortexa9_0/libsrc/lwip141_v2_0/src/contrib/ports/xilinx/netif/xemacpsif_dma.c(line 495)
+
+`pbuf_realloc(p, rx_bytes);
+if (xemacpsif->emacps.Config.IsCacheCoherent == 0) {
+    Xil_DCacheInvalidateRange((UINTPTR)p->payload, (u32)rx_bytes);
+}
+/* 后续原有 pq_enqueue() 代码 */`
+
 当前 v6 延迟汇总（对应 `resize_and_gray_v6/delay_100.png`，数值取同名 CSV 中每张图片 100 次测试的平均值，单位：ms）：
 
 | 图片 | 分辨率 | PS 收帧 rx | PL 处理 pl | PC 总耗时 pc |
@@ -27,3 +35,13 @@
 | test_1.png | 28×28 | 0.015 | 0.841 | 1.075 |
 | test_2.png | 640×480 | 10.548 | 6.294 | 17.379 |
 | test_3.png | 1920×1080 | 70.786 | 41.529 | 114.783 |
+
+8.pipeline_v7设置一个DDR环形缓冲区D-Cache；PS收到一行就写入D-Cache，并更新produced_row；PL发现produced_row!=consumed_row就读取consumed_row槽位数据，处理完成后更新它；PS设置一个pubf队列，用于挂在多个回调函数收上来的pubf。
+
+当前 v7 延迟汇总（对应 `pipeline_v7/delay_100.csv`，数值取每张图片 100 次测试的平均值，单位：ms）：
+
+| 图片 | 分辨率 | PS 收帧 rx | PL 处理 pl | PC 总耗时 pc |
+| --- | --- | ---: | ---: | ---: |
+| test_1.png | 28×28 | 0.433 | 0.855 | 1.149 |
+| test_2.png | 640×480 | 12.820 | 12.658 | 13.339 |
+| test_3.png | 1920×1080 | 85.499 | 82.827 | 86.443 |

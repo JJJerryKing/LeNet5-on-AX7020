@@ -11,9 +11,12 @@ proc init_gui { IPINST } {
   ipgui::add_param $IPINST -name "CHANNEL_O_5" -parent ${Page_0}
   ipgui::add_param $IPINST -name "CONV_CORE" -parent ${Page_0}
   ipgui::add_param $IPINST -name "DDR_BASE_ADDR" -parent ${Page_0}
+  ipgui::add_param $IPINST -name "D_CACHE_BASE" -parent ${Page_0}
   ipgui::add_param $IPINST -name "LINE_LEN" -parent ${Page_0}
   ipgui::add_param $IPINST -name "PADDING" -parent ${Page_0}
   ipgui::add_param $IPINST -name "QUANT_SIZE" -parent ${Page_0}
+  ipgui::add_param $IPINST -name "ROW_RING_DEPTH" -parent ${Page_0}
+  ipgui::add_param $IPINST -name "ROW_SLOT_STRIDE" -parent ${Page_0}
   ipgui::add_param $IPINST -name "WEIGHT_SIZE" -parent ${Page_0}
 
 
@@ -91,6 +94,15 @@ proc validate_PARAM_VALUE.DDR_BASE_ADDR { PARAM_VALUE.DDR_BASE_ADDR } {
 	return true
 }
 
+proc update_PARAM_VALUE.D_CACHE_BASE { PARAM_VALUE.D_CACHE_BASE } {
+	# Procedure called to update D_CACHE_BASE when any of the dependent parameters in the arguments change
+}
+
+proc validate_PARAM_VALUE.D_CACHE_BASE { PARAM_VALUE.D_CACHE_BASE } {
+	# Procedure called to validate D_CACHE_BASE
+	return true
+}
+
 proc update_PARAM_VALUE.LINE_LEN { PARAM_VALUE.LINE_LEN } {
 	# Procedure called to update LINE_LEN when any of the dependent parameters in the arguments change
 }
@@ -118,6 +130,24 @@ proc validate_PARAM_VALUE.QUANT_SIZE { PARAM_VALUE.QUANT_SIZE } {
 	return true
 }
 
+proc update_PARAM_VALUE.ROW_RING_DEPTH { PARAM_VALUE.ROW_RING_DEPTH } {
+	# Procedure called to update ROW_RING_DEPTH when any of the dependent parameters in the arguments change
+}
+
+proc validate_PARAM_VALUE.ROW_RING_DEPTH { PARAM_VALUE.ROW_RING_DEPTH } {
+	# Procedure called to validate ROW_RING_DEPTH
+	return true
+}
+
+proc update_PARAM_VALUE.ROW_SLOT_STRIDE { PARAM_VALUE.ROW_SLOT_STRIDE } {
+	# Procedure called to update ROW_SLOT_STRIDE when any of the dependent parameters in the arguments change
+}
+
+proc validate_PARAM_VALUE.ROW_SLOT_STRIDE { PARAM_VALUE.ROW_SLOT_STRIDE } {
+	# Procedure called to validate ROW_SLOT_STRIDE
+	return true
+}
+
 proc update_PARAM_VALUE.WEIGHT_SIZE { PARAM_VALUE.WEIGHT_SIZE } {
 	# Procedure called to update WEIGHT_SIZE when any of the dependent parameters in the arguments change
 }
@@ -131,6 +161,21 @@ proc validate_PARAM_VALUE.WEIGHT_SIZE { PARAM_VALUE.WEIGHT_SIZE } {
 proc update_MODELPARAM_VALUE.DDR_BASE_ADDR { MODELPARAM_VALUE.DDR_BASE_ADDR PARAM_VALUE.DDR_BASE_ADDR } {
 	# Procedure called to set VHDL generic/Verilog parameter value(s) based on TCL parameter value
 	set_property value [get_property value ${PARAM_VALUE.DDR_BASE_ADDR}] ${MODELPARAM_VALUE.DDR_BASE_ADDR}
+}
+
+proc update_MODELPARAM_VALUE.D_CACHE_BASE { MODELPARAM_VALUE.D_CACHE_BASE PARAM_VALUE.D_CACHE_BASE } {
+	# Procedure called to set VHDL generic/Verilog parameter value(s) based on TCL parameter value
+	set_property value [get_property value ${PARAM_VALUE.D_CACHE_BASE}] ${MODELPARAM_VALUE.D_CACHE_BASE}
+}
+
+proc update_MODELPARAM_VALUE.ROW_SLOT_STRIDE { MODELPARAM_VALUE.ROW_SLOT_STRIDE PARAM_VALUE.ROW_SLOT_STRIDE } {
+	# Procedure called to set VHDL generic/Verilog parameter value(s) based on TCL parameter value
+	set_property value [get_property value ${PARAM_VALUE.ROW_SLOT_STRIDE}] ${MODELPARAM_VALUE.ROW_SLOT_STRIDE}
+}
+
+proc update_MODELPARAM_VALUE.ROW_RING_DEPTH { MODELPARAM_VALUE.ROW_RING_DEPTH PARAM_VALUE.ROW_RING_DEPTH } {
+	# Procedure called to set VHDL generic/Verilog parameter value(s) based on TCL parameter value
+	set_property value [get_property value ${PARAM_VALUE.ROW_RING_DEPTH}] ${MODELPARAM_VALUE.ROW_RING_DEPTH}
 }
 
 proc update_MODELPARAM_VALUE.QUANT_SIZE { MODELPARAM_VALUE.QUANT_SIZE PARAM_VALUE.QUANT_SIZE } {
