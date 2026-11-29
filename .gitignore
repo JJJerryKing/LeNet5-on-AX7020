@@ -101,6 +101,23 @@ LeNet5.sdk/PS_Ethernet_bsp/*
 !LeNet5.sdk/PS_Ethernet_bsp/.sdkproject
 LeNet5.sdk/PS/Debug/
 LeNet5.sdk/PS/Release/
+
+# SDK v2: retain application sources, BSP configuration, and driver patches
+!LeNet5.sdk/v2/
+/LeNet5.sdk/v2/*
+!/LeNet5.sdk/v2/PS_Ethernet/
+/LeNet5.sdk/v2/PS_Ethernet/*
+!/LeNet5.sdk/v2/PS_Ethernet/.project
+!/LeNet5.sdk/v2/PS_Ethernet/.cproject
+!/LeNet5.sdk/v2/PS_Ethernet/src/
+!/LeNet5.sdk/v2/PS_Ethernet_bsp/
+/LeNet5.sdk/v2/PS_Ethernet_bsp/*
+!/LeNet5.sdk/v2/PS_Ethernet_bsp/system.mss
+!/LeNet5.sdk/v2/PS_Ethernet_bsp/.project
+!/LeNet5.sdk/v2/PS_Ethernet_bsp/.cproject
+!/LeNet5.sdk/v2/PS_Ethernet_bsp/.sdkproject
+!/LeNet5.sdk/v2/patches/
+
 Packages/
 __pycache__/
 *.pyc
