@@ -4,49 +4,58 @@
 #  -string -flagsOSRD
 preplace port DDR -pg 1 -y -190 -defaultsOSRD
 preplace port FIXED_IO -pg 1 -y -170 -defaultsOSRD
-preplace inst xlslice_0 -pg 1 -lvl 5 -y 400 -defaultsOSRD
+preplace inst system_ila_ddr -pg 1 -lvl 6 -y 510 -defaultsOSRD
 preplace inst xlconstant_0 -pg 1 -lvl 2 -y 240 -defaultsOSRD
-preplace inst xlslice_1 -pg 1 -lvl 5 -y 490 -defaultsOSRD
 preplace inst xlconstant_1 -pg 1 -lvl 2 -y 330 -defaultsOSRD
 preplace inst axi_smc -pg 1 -lvl 4 -y -270 -defaultsOSRD
 preplace inst rst_compute -pg 1 -lvl 3 -y 280 -defaultsOSRD
-preplace inst xlconcat_0 -pg 1 -lvl 5 -y 270 -defaultsOSRD
+preplace inst xlconcat_0 -pg 1 -lvl 5 -y 460 -defaultsOSRD
+preplace inst xlslice_input_len -pg 1 -lvl 5 -y 860 -defaultsOSRD
+preplace inst xlslice_32_29 -pg 1 -lvl 5 -y 590 -defaultsOSRD
+preplace inst axi_gpio_diag -pg 1 -lvl 3 -y -840 -defaultsOSRD
+preplace inst xlslice_32_30 -pg 1 -lvl 5 -y 680 -defaultsOSRD
+preplace inst xlslice_32_31 -pg 1 -lvl 5 -y 770 -defaultsOSRD
+preplace inst ila_handshake -pg 1 -lvl 6 -y 220 -defaultsOSRD
 preplace inst axi_ddr -pg 1 -lvl 2 -y -220 -defaultsOSRD
-preplace inst ila_handshake -pg 1 -lvl 4 -y 510 -defaultsOSRD
-preplace inst axi_gpio_status -pg 1 -lvl 5 -y 110 -defaultsOSRD
+preplace inst axi_gpio_status -pg 1 -lvl 5 -y 50 -defaultsOSRD
 preplace inst rst_ps7_0_100M -pg 1 -lvl 2 -y 90 -defaultsOSRD
-preplace inst PL_v2_0 -pg 1 -lvl 4 -y 150 -defaultsOSRD
-preplace inst axi_gpio_ctrl -pg 1 -lvl 5 -y -70 -defaultsOSRD
+preplace inst PL_v2_0 -pg 1 -lvl 4 -y 130 -defaultsOSRD
+preplace inst axi_gpio_ctrl -pg 1 -lvl 5 -y -100 -defaultsOSRD
 preplace inst processing_system7_0 -pg 1 -lvl 1 -y -240 -defaultsOSRD
-preplace netloc processing_system7_0_DDR 1 1 5 700J -360 NJ -360 NJ -360 NJ -360 2460J
-preplace netloc xlconstant_1_dout 1 2 1 1200
-preplace netloc axi_smc_M01_AXI 1 4 1 2140
-preplace netloc xlslice_1_Dout 1 2 4 1210 190 1630J 260 2100J 210 2450
-preplace netloc processing_system7_0_M_AXI_GP0 1 1 3 720 -290 NJ -290 NJ
-preplace netloc PL_v2_0_O_data_valid 1 0 5 -10 180 N 180 N 180 1620 270 2110J
-preplace netloc PL_v2_0_I_data_ready 1 3 2 1710 280 2120
-preplace netloc rst_compute_peripheral_aresetn 1 3 1 1650
-preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 1 4 740 -50 1180 -50 1620 -50 2150
-preplace netloc axi_ddr_M00_AXI 1 0 3 -30 -140 NJ -140 1180
-preplace netloc axi_smc_M00_AXI 1 4 1 2160
-preplace netloc processing_system7_0_FCLK_RESET0_N 1 1 1 700
-preplace netloc PL_v2_0_m_axi_ddr 1 1 4 730 -130 NJ -130 NJ -130 2120
-preplace netloc rst_ps7_0_100M_peripheral_reset 1 2 1 1190
-preplace netloc xlconstant_0_dout 1 2 1 1180
-preplace netloc processing_system7_0_FIXED_IO 1 1 5 710J -340 NJ -340 NJ -340 NJ -340 2440J
-preplace netloc axi_gpio_ctrl_gpio_io_o 1 4 2 2120 330 2460
-preplace netloc xlconcat_dout 1 5 1 2440
-preplace netloc PL_v2_0_result_q 1 3 3 1670 40 2130J 30 2440
-preplace netloc PL_v2_0_ready_debug 1 3 2 1690 300 2080
-preplace netloc Net 1 3 3 1700 350 N 350 2440
-preplace netloc axi_gpio_0_gpio2_io_o 1 3 3 1660 20 N 20 2440
-preplace netloc processing_system7_0_FCLK_CLK0 1 0 5 -20 -130 720 0 1200J 0 1640 -70 2160
-preplace netloc PL_v2_0_dbg_bus 1 3 2 1680 290 2070
-preplace netloc PL_v2_0_valid_debug 1 3 2 1720 310 2090
-levelinfo -pg 1 -50 470 1010 1450 1900 2300 2500 -top -770 -bot 2140
+preplace netloc processing_system7_0_DDR 1 1 6 380J -330 NJ -330 1200J -190 NJ -190 NJ -190 N
+preplace netloc xlconstant_1_dout 1 2 1 780
+preplace netloc axi_smc_M02_AXI 1 2 3 810 -200 NJ -200 1600
+preplace netloc axi_smc_M01_AXI 1 4 1 1740
+preplace netloc xlslice_3_1_Dout 1 2 4 810 370 NJ 370 NJ 370 2050
+preplace netloc processing_system7_0_M_AXI_GP0 1 1 3 410 -290 NJ -290 NJ
+preplace netloc PL_v2_0_I_data_ready 1 4 2 1660 170 N
+preplace netloc PL_v2_0_O_data_valid 1 0 6 -80 -140 NJ -140 NJ -140 NJ -140 1640 250 N
+preplace netloc rst_compute_peripheral_aresetn 1 3 3 1160 310 N 310 N
+preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 1 4 430 -150 780 -250 1160 -170 1720
+preplace netloc axi_ddr_M00_AXI 1 0 3 -80 -340 NJ -340 770
+preplace netloc axi_smc_M00_AXI 1 4 1 1750
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 1 1 380
+preplace netloc PL_v2_0_axi_err_count 1 3 2 NJ -830 1610
+preplace netloc PL_v2_0_m_axi_ddr 1 1 5 420 -50 NJ -50 NJ -50 1700 180 2080
+preplace netloc xlslice_3_2_Dout 1 3 3 1200 280 NJ 280 2120
+preplace netloc rst_ps7_0_100M_peripheral_reset 1 2 1 790
+preplace netloc PL_v2_0_dma_idle 1 4 1 1630
+preplace netloc xlslice_input_len_Dout 1 3 3 1190 -30 1670J 210 2090
+preplace netloc xlconcat_0_dout 1 5 1 2060
+preplace netloc xlconstant_0_dout 1 2 1 770
+preplace netloc processing_system7_0_FIXED_IO 1 1 6 390J -310 NJ -310 1150J -180 NJ -180 NJ -180 2360
+preplace netloc axi_gpio_ctrl_gpio_io_o 1 3 3 1180 -40 1710J 130 2090
+preplace netloc xlslice_3_0_Dout 1 3 3 1200 -20 1690J 160 2110
+preplace netloc PL_v2_0_result_q 1 4 2 1650 290 N
+preplace netloc axi_gpio_ctrl_gpio2_io_o 1 4 2 1740 240 2070
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 6 -90 -350 400 -350 800J -270 1170 -100 1730 150 2100
+preplace netloc PL_v2_0_dma_fault 1 4 1 1620
+preplace netloc PL_v2_0_consumed_row 1 4 2 1680 140 2120
+levelinfo -pg 1 -110 150 600 980 1410 1910 2270 2390 -top -910 -bot 2140
 ",
 }
 {
-   da_axi4_cnt: "1",
+   da_axi4_cnt: "2",
    da_board_cnt: "1",
+   da_clkrst_cnt: "1",
 }

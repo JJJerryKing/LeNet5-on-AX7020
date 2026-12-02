@@ -1,0 +1,1365 @@
+Copyright 1986-2017 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2017.4 (win64) Build 2086221 Fri Dec 15 20:55:39 MST 2017
+| Date         : Wed Dec  2 18:44:13 2026
+| Host         : hjx running 64-bit major release  (build 9200)
+| Command      : report_drc -file design_1_v2_wrapper_drc_routed.rpt -pb design_1_v2_wrapper_drc_routed.pb -rpx design_1_v2_wrapper_drc_routed.rpx
+| Design       : design_1_v2_wrapper
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max violations: <unlimited>
+             Violations found: 265
++-----------+----------+-------------------------+------------+
+| Rule      | Severity | Description             | Violations |
++-----------+----------+-------------------------+------------+
+| DPIP-1    | Warning  | Input pipelining        | 16         |
+| DPOP-1    | Warning  | PREG Output pipelining  | 171        |
+| DPOP-2    | Warning  | MREG Output pipelining  | 13         |
+| PDCN-1569 | Warning  | LUT equation term check | 64         |
+| RTSTAT-10 | Warning  | No routable loads       | 1          |
++-----------+----------+-------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+DPIP-1#1 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv1/RESULT0 input design_1_v2_i/PL_v2_0/inst/lenet/conv1/RESULT0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#2 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv1/RESULT0__0 input design_1_v2_i/PL_v2_0/inst/lenet/conv1/RESULT0__0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#3 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/RESULT0 input design_1_v2_i/PL_v2_0/inst/lenet/conv2/RESULT0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#4 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/RESULT0__0 input design_1_v2_i/PL_v2_0/inst/lenet/conv2/RESULT0__0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#5 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/RESULT0 input design_1_v2_i/PL_v2_0/inst/lenet/conv3/RESULT0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#6 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/RESULT0__0 input design_1_v2_i/PL_v2_0/inst/lenet/conv3/RESULT0__0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#7 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/RESULT0 input design_1_v2_i/PL_v2_0/inst/lenet/fc1/RESULT0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#8 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/RESULT0__0 input design_1_v2_i/PL_v2_0/inst/lenet/fc1/RESULT0__0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#9 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/RESULT0 input design_1_v2_i/PL_v2_0/inst/lenet/op/RESULT0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#10 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/RESULT0__0 input design_1_v2_i/PL_v2_0/inst/lenet/op/RESULT0__0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#11 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1 input design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#12 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1 input design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#13 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__0 input design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#14 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__0 input design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#15 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__1 input design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__1/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#16 Warning
+Input pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__1 input design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__1/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPOP-1#1 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv1/RESULT0 output design_1_v2_i/PL_v2_0/inst/lenet/conv1/RESULT0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#2 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv1/genblk3[0].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv1/genblk3[0].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#3 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv1/genblk3[0].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv1/genblk3[0].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#4 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv1/genblk3[0].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv1/genblk3[0].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#5 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv1/genblk3[0].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv1/genblk3[0].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#6 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv1/genblk3[0].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv1/genblk3[0].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#7 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/RESULT0 output design_1_v2_i/PL_v2_0/inst/lenet/conv2/RESULT0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#8 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[0].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[0].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#9 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[0].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[0].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#10 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[0].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[0].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#11 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[0].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[0].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#12 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[0].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[0].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#13 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[1].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[1].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#14 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[1].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[1].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#15 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[1].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[1].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#16 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[1].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[1].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#17 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[1].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[1].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#18 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[2].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[2].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#19 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[2].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[2].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#20 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[2].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[2].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#21 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[2].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[2].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#22 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[2].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[2].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#23 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[3].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[3].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#24 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[3].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[3].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#25 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[3].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[3].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#26 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[3].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[3].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#27 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[3].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[3].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#28 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[4].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[4].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#29 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[4].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[4].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#30 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[4].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[4].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#31 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[4].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[4].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#32 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[4].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[4].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#33 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[5].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[5].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#34 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[5].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[5].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#35 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[5].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[5].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#36 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[5].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[5].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#37 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[5].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv2/genblk3[5].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#38 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/RESULT0 output design_1_v2_i/PL_v2_0/inst/lenet/conv3/RESULT0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#39 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[0].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[0].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#40 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[0].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[0].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#41 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[0].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[0].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#42 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[0].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[0].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#43 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[0].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[0].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#44 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[10].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[10].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#45 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[10].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[10].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#46 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[10].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[10].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#47 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[10].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[10].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#48 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[10].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[10].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#49 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[11].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[11].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#50 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[11].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[11].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#51 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[11].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[11].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#52 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[11].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[11].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#53 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[11].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[11].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#54 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[12].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[12].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#55 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[12].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[12].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#56 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[12].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[12].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#57 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[12].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[12].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#58 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[12].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[12].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#59 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[13].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[13].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#60 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[13].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[13].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#61 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[13].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[13].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#62 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[13].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[13].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#63 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[13].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[13].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#64 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[14].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[14].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#65 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[14].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[14].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#66 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[14].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[14].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#67 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[14].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[14].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#68 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[14].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[14].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#69 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[15].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[15].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#70 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[15].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[15].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#71 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[15].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[15].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#72 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[15].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[15].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#73 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[15].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[15].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#74 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[1].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[1].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#75 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[1].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[1].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#76 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[1].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[1].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#77 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[1].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[1].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#78 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[1].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[1].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#79 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[2].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[2].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#80 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[2].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[2].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#81 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[2].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[2].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#82 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[2].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[2].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#83 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[2].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[2].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#84 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[3].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[3].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#85 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[3].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[3].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#86 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[3].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[3].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#87 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[3].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[3].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#88 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[3].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[3].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#89 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[4].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[4].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#90 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[4].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[4].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#91 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[4].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[4].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#92 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[4].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[4].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#93 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[4].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[4].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#94 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[5].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[5].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#95 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[5].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[5].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#96 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[5].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[5].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#97 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[5].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[5].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#98 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[5].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[5].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#99 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[6].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[6].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#100 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[6].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[6].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#101 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[6].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[6].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#102 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[6].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[6].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#103 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[6].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[6].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#104 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[7].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[7].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#105 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[7].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[7].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#106 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[7].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[7].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#107 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[7].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[7].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#108 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[7].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[7].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#109 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[8].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[8].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#110 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[8].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[8].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#111 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[8].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[8].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#112 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[8].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[8].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#113 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[8].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[8].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#114 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[9].mac_i_j/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[9].mac_i_j/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#115 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[9].mac_i_j/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[9].mac_i_j/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#116 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[9].mac_i_j/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[9].mac_i_j/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#117 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[9].mac_i_j/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[9].mac_i_j/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#118 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[9].mac_i_j/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/conv3/genblk3[9].mac_i_j/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#119 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#120 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#121 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#122 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#123 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#124 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[5] output design_1_v2_i/PL_v2_0/inst/lenet/fc1/MUL/result_mul_reg[5]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#125 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/RESULT0 output design_1_v2_i/PL_v2_0/inst/lenet/fc1/RESULT0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#126 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[0] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[0]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#127 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[10] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[10]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#128 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[11] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[11]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#129 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[12] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[12]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#130 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[13] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[13]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#131 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[14] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[14]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#132 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[15] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[15]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#133 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[16] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[16]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#134 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[17] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[17]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#135 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[18] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[18]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#136 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[19] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[19]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#137 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[1] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[1]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#138 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[20] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[20]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#139 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[21] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[21]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#140 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[22] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[22]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#141 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[23] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[23]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#142 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[24] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[24]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#143 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[25] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[25]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#144 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[26] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[26]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#145 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[27] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[27]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#146 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[28] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[28]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#147 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[29] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[29]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#148 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[2] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[2]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#149 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[30] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[30]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#150 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[31] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[31]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#151 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[32] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[32]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#152 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[33] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[33]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#153 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[34] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[34]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#154 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[35] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[35]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#155 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[36] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[36]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#156 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[37] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[37]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#157 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[38] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[38]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#158 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[39] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[39]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#159 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[3] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[3]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#160 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[40] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[40]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#161 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[41] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[41]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#162 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[4] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[4]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#163 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[5] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[5]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#164 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[6] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[6]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#165 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[7] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[7]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#166 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[8] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[8]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#167 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[9] output design_1_v2_i/PL_v2_0/inst/lenet/op/MUL/result_mul_reg[9]/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#168 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/RESULT0 output design_1_v2_i/PL_v2_0/inst/lenet/op/RESULT0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#169 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1 output design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#170 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__0 output design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#171 Warning
+PREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__1 output design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__1/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-2#1 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv1/RESULT0 multiplier stage design_1_v2_i/PL_v2_0/inst/lenet/conv1/RESULT0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#2 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv1/RESULT0__0 multiplier stage design_1_v2_i/PL_v2_0/inst/lenet/conv1/RESULT0__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#3 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/RESULT0 multiplier stage design_1_v2_i/PL_v2_0/inst/lenet/conv2/RESULT0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#4 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv2/RESULT0__0 multiplier stage design_1_v2_i/PL_v2_0/inst/lenet/conv2/RESULT0__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#5 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/RESULT0 multiplier stage design_1_v2_i/PL_v2_0/inst/lenet/conv3/RESULT0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#6 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/conv3/RESULT0__0 multiplier stage design_1_v2_i/PL_v2_0/inst/lenet/conv3/RESULT0__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#7 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/RESULT0 multiplier stage design_1_v2_i/PL_v2_0/inst/lenet/fc1/RESULT0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#8 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/fc1/RESULT0__0 multiplier stage design_1_v2_i/PL_v2_0/inst/lenet/fc1/RESULT0__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#9 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/RESULT0 multiplier stage design_1_v2_i/PL_v2_0/inst/lenet/op/RESULT0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#10 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/lenet/op/RESULT0__0 multiplier stage design_1_v2_i/PL_v2_0/inst/lenet/op/RESULT0__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#11 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1 multiplier stage design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#12 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__0 multiplier stage design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#13 Warning
+MREG Output pipelining  
+DSP design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__1 multiplier stage design_1_v2_i/PL_v2_0/inst/u_preprocessing_v2/frame_left1__1/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+PDCN-1569#1 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/c5_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_17 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A2)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#2 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/c5_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_19 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A2)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#3 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_bias_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM18.ram_ENBWREN_cooolgate_en_gate_23 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#4 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[10].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_29 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#5 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[12].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_43 is not included in the LUT equation: 'O6=((~A3)*(~A4))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#6 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_59 is not included in the LUT equation: 'O6=((~A3)*(~A4))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#7 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_61 is not included in the LUT equation: 'O6=((~A3)*(~A4))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#8 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[3].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_71 is not included in the LUT equation: 'O6=((~A3)*(~A6))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#9 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[4].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_79 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#10 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[5].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_83 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A3)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#11 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[5].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_89 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A2)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#12 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[7].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_99 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#13 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[9].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_111 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#14 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[9].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_113 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A2)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#15 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[9].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_117 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A3)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#16 Warning
+LUT equation term check  
+Used physical LUT pin 'A1' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_bias_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM18.ram_ENARDEN_cooolgate_en_gate_119 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A2)*(~A5)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#17 Warning
+LUT equation term check  
+Used physical LUT pin 'A2' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[11].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_35 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A1)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#18 Warning
+LUT equation term check  
+Used physical LUT pin 'A2' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[11].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_37 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A3)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#19 Warning
+LUT equation term check  
+Used physical LUT pin 'A2' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[12].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_41 is not included in the LUT equation: 'O6=((~A3)*(~A6))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#20 Warning
+LUT equation term check  
+Used physical LUT pin 'A2' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[12].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_45 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#21 Warning
+LUT equation term check  
+Used physical LUT pin 'A2' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[12].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_47 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A1)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#22 Warning
+LUT equation term check  
+Used physical LUT pin 'A2' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[13].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_53 is not included in the LUT equation: 'O6=((~A4)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#23 Warning
+LUT equation term check  
+Used physical LUT pin 'A2' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[8].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_107 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A1)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#24 Warning
+LUT equation term check  
+Used physical LUT pin 'A2' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_bias_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM18.ram_ENBWREN_cooolgate_en_gate_121 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A4)*(~A5)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#25 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/c3_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[10].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_13 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#26 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[10].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_31 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A4)*(~A2)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#27 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_57 is not included in the LUT equation: 'O6=((~A1)*(~A2))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#28 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[3].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_73 is not included in the LUT equation: 'O6=((~A1)*(~A4))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#29 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[4].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_77 is not included in the LUT equation: 'O6=((~A2)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#30 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[4].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_81 is not included in the LUT equation: 'O6=((~A5)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#31 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[5].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_85 is not included in the LUT equation: 'O6=((~A5)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#32 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[5].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_87 is not included in the LUT equation: 'O6=((~A5)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#33 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[6].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_93 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A1)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#34 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[7].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_103 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A1)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#35 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[7].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_105 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A4)*(~A1)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#36 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[8].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_109 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A1)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#37 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[9].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_115 is not included in the LUT equation: 'O6=((~A1)*(~A6))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#38 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[6].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_125 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A2)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#39 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[6].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_127 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A2)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#40 Warning
+LUT equation term check  
+Used physical LUT pin 'A3' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[7].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_129 is not included in the LUT equation: 'O6=((~A2)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#41 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/c3_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[10].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_15 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A5)*(~A2)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#42 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_bias_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM18.ram_ENARDEN_cooolgate_en_gate_21 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A1)*(~A2)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#43 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[10].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_25 is not included in the LUT equation: 'O6=((~A1)*(~A2))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#44 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[10].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_27 is not included in the LUT equation: 'O6=((~A1)*(~A2))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#45 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[11].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_33 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A2)*(~A3)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#46 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[13].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_49 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A5)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#47 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[6].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_95 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A2)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#48 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[6].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_97 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A5)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#49 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[7].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_101 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A5)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#50 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[5].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_123 is not included in the LUT equation: 'O6=((~A5)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#51 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[7].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_131 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A2)*(~A3)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#52 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[8].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_133 is not included in the LUT equation: 'O6=((~A3)*(~A6))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#53 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[8].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_135 is not included in the LUT equation: 'O6=((~A3)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#54 Warning
+LUT equation term check  
+Used physical LUT pin 'A4' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[9].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_137 is not included in the LUT equation: 'O6=((~A3)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#55 Warning
+LUT equation term check  
+Used physical LUT pin 'A5' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[11].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_39 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A2)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#56 Warning
+LUT equation term check  
+Used physical LUT pin 'A5' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[13].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_51 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A4)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#57 Warning
+LUT equation term check  
+Used physical LUT pin 'A5' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEAREGCE_cooolgate_en_gate_63 is not included in the LUT equation: 'O6=((~A4)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#58 Warning
+LUT equation term check  
+Used physical LUT pin 'A5' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_65 is not included in the LUT equation: 'O6=((~A6)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#59 Warning
+LUT equation term check  
+Used physical LUT pin 'A5' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[3].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_67 is not included in the LUT equation: 'O6=((~A3)*(~A2))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#60 Warning
+LUT equation term check  
+Used physical LUT pin 'A5' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[3].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_69 is not included in the LUT equation: 'O6=((~A1)*(~A4))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#61 Warning
+LUT equation term check  
+Used physical LUT pin 'A5' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[4].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_75 is not included in the LUT equation: 'O6=((~A2)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#62 Warning
+LUT equation term check  
+Used physical LUT pin 'A5' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[6].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENARDEN_cooolgate_en_gate_91 is not included in the LUT equation: 'O6=(A6+~A6)*(((~A3)*(~A2)))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#63 Warning
+LUT equation term check  
+Used physical LUT pin 'A6' of cell design_1_v2_i/PL_v2_0/inst/lenet/f6_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[13].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_REGCEB_cooolgate_en_gate_55 is not included in the LUT equation: 'O6=((~A3)*(~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+PDCN-1569#64 Warning
+LUT equation term check  
+Used physical LUT pin 'A6' of cell design_1_v2_i/PL_v2_0/inst/lenet/op_weight_mem/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[9].ram.r/prim_init.ram/xlnx_opt_LUT_DEVICE_7SERIES.NO_BMM_INFO.SP.WIDE_PRIM36.ram_ENBWREN_cooolgate_en_gate_139 is not included in the LUT equation: 'O6=((~A2)*(~A4))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+RTSTAT-10#1 Warning
+No routable loads  
+27 net(s) have no routable loads. The problem bus(es) and/or net(s) are dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_CTL/ctl_reg[2:0], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_CTL/ctl_reg_en_2[1], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/ctl_reg_en_2[1], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_capture[0], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_drck[0], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_runtest[0], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwas.wsts/ram_full_i, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/rd_rst_reg[0], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/s_bscan_tms, design_1_v2_i/ila_handshake/inst/ila_core_inst/u_ila_regs/U_XSDB_SLAVE/s_daddr_o[13], design_1_v2_i/system_ila_ddr/inst/ila_core_inst/u_ila_regs/U_XSDB_SLAVE/s_daddr_o[13], design_1_v2_i/ila_handshake/inst/ila_core_inst/u_ila_regs/U_XSDB_SLAVE/s_daddr_o[14], design_1_v2_i/system_ila_ddr/inst/ila_core_inst/u_ila_regs/U_XSDB_SLAVE/s_daddr_o[14] (the first 15 of 25 listed).
+Related violations: <none>
+
+

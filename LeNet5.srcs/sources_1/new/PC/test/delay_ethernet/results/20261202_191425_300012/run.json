@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-12-02T19:14:25.341870+08:00",
+  "implementation": "ddr_descriptor_ring",
+  "pc_commit": "a5aa8849f4e1067080427ce0ee25a3a0dd076e53",
+  "firmware_commit": "unverified",
+  "ip": "10.4.162.19",
+  "port": 6001,
+  "uart": "COM4",
+  "baud": 115200,
+  "trials_per_image": 100,
+  "images": [
+    "D:\\Users\\hjx91\\Project\\FPGA\\AX7020\\LeNet5\\LeNet5.srcs\\sources_1\\new\\PC\\test_dataset\\test_1.png",
+    "D:\\Users\\hjx91\\Project\\FPGA\\AX7020\\LeNet5\\LeNet5.srcs\\sources_1\\new\\PC\\test_dataset\\test_2.png",
+    "D:\\Users\\hjx91\\Project\\FPGA\\AX7020\\LeNet5\\LeNet5.srcs\\sources_1\\new\\PC\\test_dataset\\test_3.png"
+  ],
+  "status": "passed",
+  "pc_dirty": true,
+  "completed_frames": 300
+}

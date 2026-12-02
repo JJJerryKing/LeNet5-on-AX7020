@@ -2,29 +2,31 @@
 
 ```text
 .
-├── .superpowers/
-├── archive/                   # 时序分析、资源利用率报告基线
-├── coe/                       # 存放RAM/ROM IP核的初始化数据文件
-├── docs/
-├── PC/                        # ethernet.py TCP客户端、旧uart.py及test_dataset图片
-├── Timing_Summary/            # 存放时序分析报告
-├── Utilization_Report/        # 存放资源利用率报告
+├── coe/                           # 权重、偏置 ROM 初始化数据（10 个 .coe）
+├── PC/                            # TCP 客户端、测试图片及延迟采集/绘图脚本
+│   ├── ethernet.py                # 发送原尺寸 RGB888 图片并打印分类结果
+│   ├── requirements.txt           # Pillow、pyserial、matplotlib
+│   ├── test_dataset/              # test_1/2/3.png，预期分类分别为 7、2、1
+│   └── test/delay_ethernet/       # 延迟采集、绘图脚本及本次保存的测量结果
+├── preprocessing_v2/              # 当前 DDR 描述符环预处理，PL 顶层为 PL_v2.v
+│   ├── PL_v2.v                    # 连接预处理、LeNet 及 DMA 状态
+│   ├── preprocessing_v2.v         # 描述符环消费、AXI 读取、错误统计及异常排空
+│   ├── aq_axi_master_v2.v         # 64 位只读 AXI Master
+│   ├── axi64_unaligned_adapter.v  # 任意字节地址的 64 位 AXI 读取适配
+│   ├── axi64_rgb888_unpack_v2.v   # 跨拍、跨描述符的 RGB888 字节重组
+│   ├── nearest_gray_v2.v          # 最近邻缩放及灰度化
+│   └── README.md                  # 接口、DDR 布局及统计口径
 ├── argmax.v
 ├── average_pooling.v
 ├── AverPooling.v
 ├── fullconnect.v
-├── image_reader.v             # 旧BRAM读取模块，当前PL不再使用
 ├── LeNet_top.v
-├── Lenet.v                    # 实例化各个叶结点模块，组成的testbench测试代码，测试LeNet5神经网络
 ├── Line_Cache2.v
 ├── line_loader_plus.v
 ├── Line_Out_Cache.v
 ├── mac.v
-├── PL.v
-├── preprocessing.v            # DDR读取、HLS预处理及行握手封装
 ├── README.md
-├── relu_plus.v
-└── tb_PL.v                    # 旧BRAM接口testbench，尚未适配当前预处理系统
+└── relu_plus.v
 ```
 
 # 神经网络实现思路
