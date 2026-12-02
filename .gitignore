@@ -1,14 +1,22 @@
-# Vivado generated directories
-.Xil/
-.cache/
-LeNet5.cache/
-LeNet5.hw/
-LeNet5.ip_user_files/
-LeNet5.runs/
-LeNet5.sim/
-xsim.dir/
-
-# Vivado/XSIM logs and temporary files
+# Reproducible local build and validation outputs
+/build/
+/.validation/
+/.validation-*/
+/LeNet5.cache/
+/LeNet5.hw/
+/LeNet5.ip_user_files/
+/LeNet5.runs/*
+!/LeNet5.runs/impl_1/
+/LeNet5.runs/impl_1/*
+!/LeNet5.runs/impl_1/design_1_v2_wrapper.bit
+!/LeNet5.runs/impl_1/design_1_v2_wrapper_timing_summary_routed.rpt
+!/LeNet5.runs/impl_1/design_1_v2_wrapper_drc_routed.rpt
+!/LeNet5.runs/impl_1/design_1_v2_wrapper_methodology_drc_routed.rpt
+!/LeNet5.runs/impl_1/design_1_v2_wrapper_utilization_placed.rpt
+/LeNet5.sim/
+/.Xil/
+/.cache/
+/xsim.dir/
 *.jou
 *.log
 *.pb
@@ -16,119 +24,59 @@ xsim.dir/
 *.str
 *.os
 webtalk*.xml
-webtalk*.backup.*
-
-# Generated memory initialization copies and local reports at project root
 /*.mif
 /PL_utilization_hierarchical.*
 /codex_image_reader_*
 
-# Generated IP output products; keep the IP configuration files
-LeNet5.srcs/sources_1/ip/**/*
-!LeNet5.srcs/sources_1/ip/*/
-!LeNet5.srcs/sources_1/ip/*/*.xci
+# ROM configurations are sources; other IP products are regenerated
+/LeNet5.srcs/sources_1/ip/**/*
+!/LeNet5.srcs/sources_1/ip/*/
+!/LeNet5.srcs/sources_1/ip/*/*.xci
 
-# Unused legacy IP configurations (not referenced by LeNet5.xpr)
-LeNet5.srcs/sources_1/ip/axi_bram_ctrl_image/
-LeNet5.srcs/sources_1/ip/blkmem_f6_weight0/
-LeNet5.srcs/sources_1/ip/u_resize_and_gray/
+# Block-design generated products
+/LeNet5.srcs/sources_1/bd/*/hw_handoff/
+/LeNet5.srcs/sources_1/bd/*/ip/
+/LeNet5.srcs/sources_1/bd/*/ipshared/
+/LeNet5.srcs/sources_1/bd/*/sim/
+/LeNet5.srcs/sources_1/bd/*/synth/
+/LeNet5.srcs/sources_1/bd/*/*.bmm
+/LeNet5.srcs/sources_1/bd/*/*.bxml
+/LeNet5.srcs/sources_1/bd/*/*_ooc.xdc
 
-# HLS: retain source, build scripts, and the complete exported IP repository
-/hls/*
-!/hls/resize_and_gray/
-/hls/resize_and_gray/*
-!/hls/resize_and_gray/resize_and_gray.cpp
-!/hls/resize_and_gray/solution1/
-/hls/resize_and_gray/solution1/*
-!/hls/resize_and_gray/solution1/script.tcl
-!/hls/resize_and_gray/solution1/directives.tcl
-!/hls/resize_and_gray/solution1/impl/
-/hls/resize_and_gray/solution1/impl/*
-!/hls/resize_and_gray/solution1/impl/ip/
-/hls/resize_and_gray/solution1/impl/ip/*
-!/hls/resize_and_gray/solution1/impl/ip/example/
-/hls/resize_and_gray/solution1/impl/ip/example/*
-!/hls/resize_and_gray/solution1/impl/ip/example/xilinx_com_hls_resize_and_gray_1_0/
+# Current SDK source, BSP inputs and matching downloadable artifacts
+/LeNet5.sdk/*
+!/LeNet5.sdk/PS_Ethernet/
+/LeNet5.sdk/PS_Ethernet/*
+!/LeNet5.sdk/PS_Ethernet/.project
+!/LeNet5.sdk/PS_Ethernet/.cproject
+!/LeNet5.sdk/PS_Ethernet/src/
+!/LeNet5.sdk/PS_Ethernet/Debug/
+/LeNet5.sdk/PS_Ethernet/Debug/*
+!/LeNet5.sdk/PS_Ethernet/Debug/PS_Ethernet.elf
+!/LeNet5.sdk/PS_Ethernet/Debug/PS_Ethernet.elf.size
+!/LeNet5.sdk/PS_Ethernet_bsp/
+/LeNet5.sdk/PS_Ethernet_bsp/*
+!/LeNet5.sdk/PS_Ethernet_bsp/system.mss
+!/LeNet5.sdk/PS_Ethernet_bsp/.project
+!/LeNet5.sdk/PS_Ethernet_bsp/.cproject
+!/LeNet5.sdk/PS_Ethernet_bsp/.sdkproject
+!/LeNet5.sdk/design_1_v2_wrapper.hdf
+!/LeNet5.sdk/design_1_v2_wrapper_hw_platform_1/
+!/LeNet5.sdk/patches/
 
-# HLS optimization sources and the active exported IP repository
-!/hls/resize_and_gray_v2/
-/hls/resize_and_gray_v2/*
-!/hls/resize_and_gray_v2/resize_and_gray_v2.cpp
-!/hls/resize_and_gray_v2/solution1/
-/hls/resize_and_gray_v2/solution1/*
-!/hls/resize_and_gray_v2/solution1/script.tcl
-!/hls/resize_and_gray_v4/
-/hls/resize_and_gray_v4/*
-!/hls/resize_and_gray_v4/resize_and_gray_v4.cpp
-!/hls/resize_and_gray_v4/solution1/
-/hls/resize_and_gray_v4/solution1/*
-!/hls/resize_and_gray_v4/solution1/script.tcl
-!/hls/resize_and_gray_v4/solution1/impl/
-/hls/resize_and_gray_v4/solution1/impl/*
-!/hls/resize_and_gray_v4/solution1/impl/ip/
-/hls/resize_and_gray_v4/solution1/impl/ip/*
-!/hls/resize_and_gray_v4/solution1/impl/ip/component.xml
-!/hls/resize_and_gray_v4/solution1/impl/ip/auxiliary.xml
-!/hls/resize_and_gray_v4/solution1/impl/ip/resize_and_gray_info.xml
-!/hls/resize_and_gray_v4/solution1/impl/ip/bd/
-!/hls/resize_and_gray_v4/solution1/impl/ip/constraints/
-!/hls/resize_and_gray_v4/solution1/impl/ip/doc/
-!/hls/resize_and_gray_v4/solution1/impl/ip/hdl/
-!/hls/resize_and_gray_v4/solution1/impl/ip/misc/
-!/hls/resize_and_gray_v4/solution1/impl/ip/xgui/
-
-# Generated Block Design output products; keep .bd, UI layout, and wrapper
-LeNet5.srcs/sources_1/bd/*/hw_handoff/
-LeNet5.srcs/sources_1/bd/*/ip/
-LeNet5.srcs/sources_1/bd/*/ipshared/
-LeNet5.srcs/sources_1/bd/*/sim/
-LeNet5.srcs/sources_1/bd/*/synth/
-LeNet5.srcs/sources_1/bd/*/*.bmm
-LeNet5.srcs/sources_1/bd/*/*.bxml
-LeNet5.srcs/sources_1/bd/*/*_ooc.xdc
-
-# SDK workspace metadata and generated build outputs
-LeNet5.sdk/*
-!LeNet5.sdk/PS/
-!LeNet5.sdk/PS_Ethernet/
-LeNet5.sdk/PS_Ethernet/Debug/
-LeNet5.sdk/PS_Ethernet/Release/
-!LeNet5.sdk/PS_Ethernet_bsp/
-LeNet5.sdk/PS_Ethernet_bsp/*
-!LeNet5.sdk/PS_Ethernet_bsp/system.mss
-!LeNet5.sdk/PS_Ethernet_bsp/.project
-!LeNet5.sdk/PS_Ethernet_bsp/.cproject
-!LeNet5.sdk/PS_Ethernet_bsp/.sdkproject
-LeNet5.sdk/PS/Debug/
-LeNet5.sdk/PS/Release/
-
-# SDK v2: retain application sources, BSP configuration, and driver patches
-!LeNet5.sdk/v2/
-/LeNet5.sdk/v2/*
-!/LeNet5.sdk/v2/PS_Ethernet/
-/LeNet5.sdk/v2/PS_Ethernet/*
-!/LeNet5.sdk/v2/PS_Ethernet/.project
-!/LeNet5.sdk/v2/PS_Ethernet/.cproject
-!/LeNet5.sdk/v2/PS_Ethernet/src/
-!/LeNet5.sdk/v2/PS_Ethernet_bsp/
-/LeNet5.sdk/v2/PS_Ethernet_bsp/*
-!/LeNet5.sdk/v2/PS_Ethernet_bsp/system.mss
-!/LeNet5.sdk/v2/PS_Ethernet_bsp/.project
-!/LeNet5.sdk/v2/PS_Ethernet_bsp/.cproject
-!/LeNet5.sdk/v2/PS_Ethernet_bsp/.sdkproject
-!/LeNet5.sdk/v2/patches/
-
-Packages/
+# Preserve measurement data; unrelated temporary files remain ignored
+/LeNet5.srcs/sources_1/new/PC/test/delay_ethernet/results/**/*
+!/LeNet5.srcs/sources_1/new/PC/test/delay_ethernet/results/**/
+!/LeNet5.srcs/sources_1/new/PC/test/delay_ethernet/results/**/delay.csv
+!/LeNet5.srcs/sources_1/new/PC/test/delay_ethernet/results/**/delay.png
+!/LeNet5.srcs/sources_1/new/PC/test/delay_ethernet/results/**/run.json
 __pycache__/
 *.pyc
-
-# Local planning/tool artifacts
+Packages/
 .superpowers/
 docs/superpowers/
 LeNet5.srcs/sources_1/new/.superpowers/
 LeNet5.srcs/sources_1/new/docs/superpowers/
-
-# OS/editor files
 .DS_Store
 Thumbs.db
 *.swp

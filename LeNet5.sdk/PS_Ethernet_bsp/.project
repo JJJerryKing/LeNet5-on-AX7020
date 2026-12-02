@@ -3,6 +3,7 @@
 	<name>PS_Ethernet_bsp</name>
 	<comment>Created by SDK v2017.4</comment>
 	<projects>
+		<project>design_1_v2_wrapper_hw_platform_1</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>

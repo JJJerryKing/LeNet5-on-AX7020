@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-02T21:00:37.754082+08:00",
+  "tools": {
+    "vivado": "2017.4",
+    "sdk": "2017.4"
+  },
+  "note": "Snapshot of existing local build outputs. No synthesis, implementation or PS compilation was rerun for this publication. Measurement firmware identity remains as originally recorded.",
+  "consistency": {
+    "hdf_embedded_bit_matches_impl_bit": true,
+    "sdk_platform_bit_matches_impl_bit": true,
+    "sdk_platform_hdf_matches_exported_hdf": true
+  },
+  "files": [
+    {
+      "path": "LeNet5.runs/impl_1/design_1_v2_wrapper.bit",
+      "bytes": 4045679,
+      "sha256": "756a82152d6998e10d4394db77783f01dad76add903316b8276138c3e0b3d40d"
+    },
+    {
+      "path": "LeNet5.sdk/design_1_v2_wrapper.hdf",
+      "bytes": 1934914,
+      "sha256": "4b359656ddc7a94cd29b5bb8906eb99ac416e1bc1a474cd1d5da6eb3a6bd029d"
+    },
+    {
+      "path": "LeNet5.sdk/PS_Ethernet/Debug/PS_Ethernet.elf",
+      "bytes": 363216,
+      "sha256": "5a514a3408b9d75417a49efda2fa8734086677cb8b1ade7dbafbdb5e3d3d951c"
+    },
+    {
+      "path": "LeNet5.sdk/PS_Ethernet/Debug/PS_Ethernet.elf.size",
+      "bytes": 107,
+      "sha256": "b81128f5de0dea29e950dead2b60d80f16cd98ecbbbe1dcb823f027467dd7942"
+    },
+    {
+      "path": "LeNet5.runs/impl_1/design_1_v2_wrapper_drc_routed.rpt",
+      "bytes": 168476,
+      "sha256": "d53fb0a5989d7066999c7f49f5b8cdd2f0ad97e2622d3f78b37180a070cd2d22"
+    },
+    {
+      "path": "LeNet5.runs/impl_1/design_1_v2_wrapper_methodology_drc_routed.rpt",
+      "bytes": 49381,
+      "sha256": "3540894c146a4231d0d09abcc975949b69275acc6f60203289e3363fbb73ef75"
+    },
+    {
+      "path": "LeNet5.runs/impl_1/design_1_v2_wrapper_timing_summary_routed.rpt",
+      "bytes": 526936,
+      "sha256": "992e64896aa492e76c44395561e4790bbaea255bc1c6b9bfe96529e947a6f560"
+    },
+    {
+      "path": "LeNet5.runs/impl_1/design_1_v2_wrapper_utilization_placed.rpt",
+      "bytes": 11028,
+      "sha256": "edb8250d935f942ec294d3c48c7164105bcb224f17ec79ca55eff1a1547760af"
+    },
+    {
+      "path": "LeNet5.sdk/design_1_v2_wrapper_hw_platform_1/design_1_v2_wrapper.bit",
+      "bytes": 4045679,
+      "sha256": "756a82152d6998e10d4394db77783f01dad76add903316b8276138c3e0b3d40d"
+    },
+    {
+      "path": "LeNet5.sdk/design_1_v2_wrapper_hw_platform_1/ps7_init.c",
+      "bytes": 571203,
+      "sha256": "d9f5256d042002155de2e9ba9f4448a77410e490fcd9c6718f4f76fe56000eff"
+    },
+    {
+      "path": "LeNet5.sdk/design_1_v2_wrapper_hw_platform_1/ps7_init.h",
+      "bytes": 5221,
+      "sha256": "90c082819071e4186c057601488580d2abcb1b9fd29d103858ee891d9e3adae1"
+    },
+    {
+      "path": "LeNet5.sdk/design_1_v2_wrapper_hw_platform_1/ps7_init.html",
+      "bytes": 2924555,
+      "sha256": "af0b00331a37e4daee6bdb431f7084f8aca997f8b3a97831af4212f2887aa4cd"
+    },
+    {
+      "path": "LeNet5.sdk/design_1_v2_wrapper_hw_platform_1/ps7_init.tcl",
+      "bytes": 35474,
+      "sha256": "8c2bb59b5dc334a79107c0c8a707a0843c83d0cfe7db67828b526fcb882cbd21"
+    },
+    {
+      "path": "LeNet5.sdk/design_1_v2_wrapper_hw_platform_1/ps7_init_gpl.c",
+      "bytes": 570424,
+      "sha256": "368b973b9e1b8880f05c1f4f2c5fc7e8875abff215dc02eb17c339764221d654"
+    },
+    {
+      "path": "LeNet5.sdk/design_1_v2_wrapper_hw_platform_1/ps7_init_gpl.h",
+      "bytes": 5221,
+      "sha256": "90c082819071e4186c057601488580d2abcb1b9fd29d103858ee891d9e3adae1"
+    },
+    {
+      "path": "LeNet5.sdk/design_1_v2_wrapper_hw_platform_1/system.hdf",
+      "bytes": 1934914,
+      "sha256": "4b359656ddc7a94cd29b5bb8906eb99ac416e1bc1a474cd1d5da6eb3a6bd029d"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Keep downloadable firmware and generated reports byte-identical across checkouts.
+*.bit -text
+*.hdf -text
+*.elf -text
+*.png -text
+/LeNet5.runs/impl_1/*.rpt -text -whitespace linguist-generated=true
+/LeNet5.sdk/design_1_v2_wrapper_hw_platform_1/** -text -whitespace linguist-generated=true
+/LeNet5.sdk/PS_Ethernet/Debug/PS_Ethernet.elf.size -text -whitespace
