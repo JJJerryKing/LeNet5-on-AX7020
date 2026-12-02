@@ -2,7 +2,7 @@
 
 ## v2.3
 
-- 清理旧版本文件，发布稳定版本。
+- 清理旧版本文件，统一当前源码、工程及配套产物。
 - SDK应用及BSP移至LeNet5.sdk根目录，统一引用新硬件平台design_1_v2_wrapper_hw_platform_1。
 - 保存当前bitstream、HDF、PS ELF、硬件初始化文件、实现报告和现存PC测量结果，增加产物SHA256清单；继续忽略缓存及工作区日志。
 
