@@ -1,6 +1,6 @@
 /**
  * @file ethernet.h
- * @brief PS端TCP图片接收和DDR行环形缓冲接口。
+ * @brief PS端TCP图片接收和pbuf零拷贝描述符接口。
  */
 
 #ifndef ETHERNET_H
@@ -10,8 +10,30 @@
 #include "xtime_l.h"
 
 /**
- * @name 接收时间
- * @brief 首字节接收时间和最后一行发布时间。
+ * @name DDR描述符环参数
+ * @brief 与PL和链接脚本一致，整个1MiB段专用于非缓存描述符。
+ * @{
+ */
+#define RX_DESC_DEPTH 256U
+#define RX_DESC_BASE  0x3FF00000U
+/** @} */
+
+/**
+ * @brief 当前帧PS接收统计。
+ * @details queue_full统计首次容量不足拒收，err_mem统计所有失败尝试；
+ *          pbuf_hold_max为链入队到实际释放的最长计时器tick数。
+ */
+struct rx_stats {
+    u32 queue_max;
+    u32 queue_full;
+    u32 err_mem;
+    u32 refused_retry;
+    XTime pbuf_hold_max;
+};
+
+/**
+ * @name 当前帧接收时间
+ * @brief rx_start记录首个TCP数据到达时间，rx_end记录最后一个图片字节入队时间。
  * @{
  */
 extern XTime rx_start;
@@ -19,67 +41,80 @@ extern XTime rx_end;
 /** @} */
 
 /**
- * @name TCP接收诊断统计
- * @brief 统计值自系统启动后累计，供串口输出和调试器读取。
- * @{
- */
-extern u32 pbuf_queue_full_cnt;
-extern u32 pbuf_queue_max_cnt;
-extern u32 refused_retry_cnt;
-/** @} */
-
-/**
  * @brief 初始化TCP监听端口和帧接收状态。
- * @return 0表示成功，-1表示初始化失败。
+ * @return 0表示成功，-1表示PCB创建、绑定或监听失败。
  */
 int ethernet_init(void);
 
 /**
- * @brief 返回参数头是否已经写入DDR并完成缓存刷新。
- * @return 非0表示当前帧可以启动PL。
+ * @brief 返回当前帧的协议头是否已经解析完成。
+ * @return 非0表示宽高有效，可以向PL提交帧配置。
  */
 int ethernet_frame_config_ready(void);
 
 /**
- * @brief 返回当前帧的全部源图行是否已经发布。
- * @return 非0表示网络帧接收完成。
+ * @brief 返回当前帧的全部图片字节是否已经进入描述符FIFO。
+ * @return 非0表示网络帧接收完成，但可能仍有描述符等待PL读取。
  */
 int ethernet_frame_rx_done(void);
 
 /**
- * @brief 返回当前帧是否因网络、协议或PL计数异常而终止。
- * @return 非0表示主循环须复位PL并取消当前帧。
+ * @brief 返回当前帧是否发生网络、协议或描述符完成计数异常。
+ * @return 非0表示主循环须停止并排空AXI、复位PL后调用ethernet_cancel_frame。
  */
 int ethernet_frame_rx_error(void);
 
 /**
- * @brief 返回已经发布给PL的源图行数。
- * @return 当前帧内从0开始单调递增的生产计数。
+ * @brief 返回当前帧源图宽度。
+ * @return 协议头解析得到的像素宽度。
  */
-u32 ethernet_produced_row(void);
+u32 ethernet_frame_width(void);
 
 /**
- * @brief 在调用tcp_fasttmr前统计其是否需要重投refused_data。
+ * @brief 返回当前帧源图高度。
+ * @return 协议头解析得到的像素高度。
  */
-void ethernet_note_fast_tmr(void);
+u32 ethernet_frame_height(void);
 
 /**
- * @brief 确认PL已启动、更新消费计数并继续处理保留的TCP数据。
- * @param pl_consumed_row 从状态GPIO读取的PL消费计数。
- * @details 参数头就绪前调用无效；首次合法调用允许接收层开始生产DDR行。
+ * @brief 返回已完整写入DDR的累计描述符数量，也是每帧描述符数量。
  */
-void ethernet_service_rx(u32 pl_consumed_row);
+u32 ethernet_desc_prod(void);
 
 /**
- * @brief 在PL异常复位完成后取消当前帧并释放接收状态。
+ * @brief 返回当前帧统计，完成打印后才能清除帧状态。
+ */
+const struct rx_stats *ethernet_rx_stats(void);
+
+/**
+ * @brief 根据PL完成计数释放已经消费的队首描述符。
+ * @param pl_completed_desc 从状态GPIO读取的PL描述符完成计数。
+ * @details 支持完成索引一次前进多个；链末描述符完成后才释放整条pbuf链。
+ */
+void ethernet_service_rx(u32 pl_completed_desc);
+
+/**
+ * @brief 返回当前帧是否已经接收完成且所有描述符均已释放。
+ * @return 非0表示网络输入和pbuf所有权均已处理完成。
+ */
+int ethernet_frame_drained(void);
+
+/**
+ * @brief 在PL复位完成后取消当前帧并释放所有残留pbuf。
  */
 void ethernet_cancel_frame(void);
 
 /**
- * @brief 向PC返回分类结果并释放当前帧状态。
+ * @brief 向PC返回分类编号，成功后由主循环打印统计并清除帧状态。
  * @param result 0至9的分类编号。
- * @return 非0表示结果已提交给TCP发送队列。
+ * @return 非0表示结果已经提交给TCP发送队列。
  */
 int ethernet_reply(u8 result);
+
+/**
+ * @brief 正常帧回复和统计输出结束后清除状态，不关闭TCP连接。
+ * @note 调用前必须已经回收全部pbuf并复位PL。
+ */
+void ethernet_finish_frame(void);
 
 #endif

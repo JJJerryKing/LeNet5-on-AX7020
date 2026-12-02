@@ -1,29 +1,15 @@
 /**
  * @file preprocessing_v2.v
- * @brief 从DDR环形行缓冲读取RGB888图片，预处理后向LeNet逐行输出。
- * @details 参数头只读取一次；图片按源图行读取，并通过生产、消费计数器
- *          在PS写入和PL处理之间传递行槽所有权。
- * @note PS须保证28 <= width <= 1920、28 <= height <= 1080，
- *       启动前写入并刷新参数头，发布produced_row前刷新对应行槽；
- *       缓存维护和内存屏障须在启动或发布操作前完成。
- * @note aq_axi_master_v2通过本地读命令和64-bit数据流接口连接本控制器。
+ * @brief 自主消费DDR描述符环并生成28x28灰度行。
+ * @details 配置阶段输入宽高；配置确认期间PS先将input_addr改成生产索引，
+ *          再撤销valid。此后PL依次读取8字节描述符及非对齐payload，无需PS握手。
+ * @note PS必须保证描述符按原始TCP字节顺序提交、长度大于0，并且一帧描述符
+ *       的总有效长度严格等于width乘height乘3。
  */
-module preprocessing_v2 #(
-    /**
-     * @name DDR环形行缓冲参数
-     * @brief 参数头和行槽基址均须8字节对齐；槽跨度须容纳最大RGB888行
-     *        且为8字节的整数倍，环深须大于0。
-     * @{
-     */
-    parameter [31:0]  DDR_BASE_ADDR   = 32'h1000_0000,
-    parameter [31:0]  D_CACHE_BASE    = 32'h1000_1000,
-    parameter [31:0]  ROW_SLOT_STRIDE = 32'd5760,
-    parameter integer ROW_RING_DEPTH  = 8
-    /** @} */
-)(
+module preprocessing_v2 (
     /**
      * @name 时钟与复位接口
-     * @brief 控制逻辑与图像流水线共用clk和低有效同步复位rstn。
+     * @brief 控制逻辑、AXI读取和图像流水线共用clk及低有效同步复位rstn。
      * @{
      */
     input              clk,
@@ -31,28 +17,34 @@ module preprocessing_v2 #(
     /** @} */
 
     /**
-     * @name 整帧请求接口
-     * @brief I_data_valid与I_data_ready同时为高时接受一帧配置请求。
+     * @name 配置与描述符输入接口
+     * @brief 配置阶段输入宽高；处理阶段input_addr为生产索引，input_len[28]请求停止。
+     * @details 配置接受后ready拉低，PS须先发布生产索引，再撤销valid。
      * @{
      */
     input              I_data_valid,
     output             I_data_ready,
+    input      [31:0]  input_addr,
+    input      [28:0]  input_len,
     /** @} */
 
     /**
-     * @name 行生产消费接口
-     * @brief produced_row由PS发布，consumed_row在PL释放一个行槽后递增。
-     * @details 两个计数器均为当前帧内从0开始的单调行计数，不是物理槽号。
+     * @name 描述符完成接口
+     * @brief 每当一个描述符的全部有效字节被RGB解包器接收后递增一次。
+     * @details 新帧配置握手时清零；dma_idle确认停止后所有AXI命令已排空，
+     *          dma_fault锁存异常，axi_err_count统计实际握手的异常响应拍数。
      * @{
      */
-    input      [31:0]  produced_row,
-    output reg [31:0]  consumed_row,
+    output reg [31:0]  completed_desc,
+    output            dma_idle,
+    output reg        dma_fault,
+    output reg [31:0] axi_err_count,
     /** @} */
 
     /**
      * @name 灰度行输出接口
-     * @brief 每次O_data_valid与O_data_ready握手交付一行，一帧共28行。
-     * @details 每个像素占13-bit，第0列在最低位，8-bit灰度值零扩展。
+     * @brief 每次O_data_valid与O_data_ready握手交付一行，一帧固定输出28行。
+     * @details 每个像素占13-bit，第0列位于最低位，8-bit灰度值零扩展。
      * @{
      */
     output     [363:0] DATA_LINE,
@@ -81,7 +73,7 @@ module preprocessing_v2 #(
 
     /**
      * @name AXI写数据与响应通道
-     * @brief 写数据请求固定为空闲，不向DDR写入任何内容。
+     * @brief 写数据请求固定为空闲，不向DDR发起写事务。
      * @{
      */
     output     [63:0]  m_axi_ddr_WDATA,
@@ -99,7 +91,7 @@ module preprocessing_v2 #(
 
     /**
      * @name AXI读地址通道
-     * @brief 地址、突发长度及握手由AXI Master子模块管理。
+     * @brief 地址、突发长度和握手由64-bit只读AXI Master管理。
      * @{
      */
     output     [0:0]   m_axi_ddr_ARID,
@@ -118,7 +110,7 @@ module preprocessing_v2 #(
 
     /**
      * @name AXI读数据通道
-     * @brief 每拍64-bit，低地址字节位于低位，背压传递至RREADY。
+     * @brief 每拍传输64-bit，低地址字节位于低位，背压反向传递至RREADY。
      * @{
      */
     input      [0:0]   m_axi_ddr_RID,
@@ -132,51 +124,78 @@ module preprocessing_v2 #(
 );
 
 /**
- * @name 行级处理状态
- * @brief 参数头配置一次；每个源图行分别等待、读取和排空。
+ * @name 描述符环参数
+ * @brief 与PS及链接脚本一致，256个8字节描述符放在独立非缓存DDR段。
  * @{
  */
-localparam S_IDLE       = 3'd0;
-localparam S_HDR_CMD    = 3'd1;
-localparam S_HDR_DATA   = 3'd2;
-localparam S_WAIT_ROW   = 3'd3;
-localparam S_ROW_CMD    = 3'd4;
-localparam S_ROW_STREAM = 3'd5;
-localparam S_ROW_DRAIN  = 3'd6;
-localparam S_FRAME_END  = 3'd7;
+localparam [31:0] DESC_BASE = 32'h3FF00000;
+/** @} */
+
+/**
+ * @name 自主读取状态
+ * @brief 描述符与payload串行复用同一个AXI Master。
+ * @{
+ */
+localparam S_IDLE        = 3'd0;
+localparam S_CFG_ACK     = 3'd1;
+localparam S_WAIT_DESC   = 3'd2;
+localparam S_DESC_CMD    = 3'd3;
+localparam S_DESC_DATA   = 3'd4;
+localparam S_PAY_CMD     = 3'd5;
+localparam S_PAY_DATA    = 3'd6;
 reg [2:0] state;
 /** @} */
 
 /**
- * @name 参数头尺寸寄存器
- * @brief 两个尺寸在参数头首拍握手时同时锁存，整帧保持不变。
+ * @name 描述符及命令进度
+ * @brief desc低32位为地址、高32位为长度，frame_left检查描述符长度。
  * @{
  */
-reg [31:0] src_width;
-reg [31:0] src_height;
+reg [63:0] desc;
+reg [31:0] frame_left;
+wire       desc_ok;
 /** @} */
 
 /**
- * @name AXI Master本地读接口
- * @brief 命令长度以字节计；rd_last标记整条命令末拍，而非单个突发末拍。
+ * @name 非对齐适配器命令连接
+ * @brief payload_cmd接口经复用后与描述符直读命令共用AXI Master。
  * @{
  */
-wire [31:0] row_addr;
-wire [31:0] rd_cmd_addr;
-wire [31:0] rd_cmd_bytes;
-wire        rd_cmd_valid;
-wire        rd_cmd_ready;
-wire [63:0] rd_data;
-wire [7:0]  rd_keep;
-wire        rd_valid;
-wire        rd_ready;
-wire        rd_last;
-wire        rd_done;
+wire        axi_cmd_valid;
+wire        axi_cmd_ready;
+wire [31:0] axi_cmd_addr;
+wire [31:0] axi_cmd_bytes;
+wire        payload_cmd_valid;
+wire        payload_cmd_ready;
+wire [31:0] payload_cmd_addr;
+wire [31:0] payload_cmd_bytes;
+wire        payload_ready;
+/** @} */
+
+/**
+ * @name AXI Master原始数据连接
+ * @brief AXI Master输出对齐的64-bit数据，适配器通过axi_ready传递下游背压。
+ * @{
+ */
+wire [63:0] axi_data;
+wire        axi_valid;
+wire        axi_ready;
+/** @} */
+
+/**
+ * @name 描述符有效数据连接
+ * @brief 适配器输出从描述符首地址开始的连续字节及低位连续有效掩码。
+ * @{
+ */
+wire [63:0] desc_data;
+wire [7:0]  desc_keep;
+wire        desc_valid;
+wire        desc_done;
 /** @} */
 
 /**
  * @name 图像流水线连接
- * @brief 解包器输出RGB888，最近邻模块直接驱动顶层灰度行接口。
+ * @brief RGB解包器将连续字节流转换为像素流，最近邻模块输出28像素灰度行。
  * @{
  */
 wire        unpack_ready;
@@ -188,28 +207,21 @@ wire        gray_cfg_ready;
 /** @} */
 
 /**
- * @brief 计算当前消费计数对应的DDR行槽地址。
- * @details 计数器对环深取模后乘固定槽跨度，保证行槽地址不会随图片宽度变化。
+ * @brief 配置握手、描述符合法性及停止确认。
+ * @details 停止或故障期间不接受新命令，已接受命令的返回数据直接排空。
  */
-assign row_addr = D_CACHE_BASE +
-                  (consumed_row % ROW_RING_DEPTH) * ROW_SLOT_STRIDE; ///< 行槽地址在整条读命令期间保持不变。
+assign I_data_ready = rstn && (state == S_IDLE) && gray_cfg_ready &&
+                      !input_len[28] && !dma_fault;
+assign desc_ok = (desc[63:32] != 32'd0) &&
+                 (desc[63:32] <= frame_left) &&
+                 (desc[31:0] >= 32'h00100000) &&
+                 ({1'b0, desc[31:0]} + {1'b0, desc[63:32]} <=
+                  {1'b0, DESC_BASE}); ///< 同时检查长度、DDR范围和地址加法溢出。
+assign dma_idle = rstn && (input_len[28] || dma_fault) && axi_cmd_ready; ///< Master就绪表示整条读命令已排空。
 
 /**
- * @brief 按当前阶段生成参数头或源图行读命令。
- * @details 参数头固定16字节；每条行命令只读取src_width乘3个有效字节。
- *          参数头末拍与最近邻配置同步握手，行数据接受解包器背压。
- */
-assign I_data_ready = rstn && (state == S_IDLE);
-assign rd_cmd_valid = rstn && ((state == S_HDR_CMD) || (state == S_ROW_CMD));
-assign rd_cmd_addr  = (state == S_HDR_CMD) ? DDR_BASE_ADDR : row_addr;
-assign rd_cmd_bytes = (state == S_HDR_CMD) ? 32'd16 : src_width * 32'd3;
-assign rd_ready     = rstn &&
-                      ((state == S_HDR_DATA) ? (!rd_last || gray_cfg_ready) :
-                       (state == S_ROW_STREAM) ? unpack_ready : 1'b0); ///< 头部末拍等待配置就绪，行数据接受解包器背压。
-
-/**
- * @brief 推进行级读取和帧结束状态。
- * @details 无可消费行时停在S_WAIT_ROW；最后一行排空后等待最近邻模块结束本帧。
+ * @brief 自主读取环中已发布的描述符及payload。
+ * @details 只在配置时等待valid撤销；描述符之间不等待任何PS握手。
  */
 always @(posedge clk) begin
     if (!rstn) begin
@@ -218,72 +230,109 @@ always @(posedge clk) begin
         case (state)
             S_IDLE: begin
                 if (I_data_valid && I_data_ready)
-                    state <= S_HDR_CMD;
+                    state <= S_CFG_ACK; ///< 配置由最近邻模块在同一握手沿锁存。
             end
-            S_HDR_CMD: begin
-                if (rd_cmd_valid && rd_cmd_ready)
-                    state <= S_HDR_DATA;
+            S_CFG_ACK: begin
+                if (!I_data_valid)
+                    state <= S_WAIT_DESC; ///< valid撤销后才允许解释首个描述符。
             end
-            S_HDR_DATA: begin
-                if (rd_valid && rd_ready && rd_last)
-                    state <= S_WAIT_ROW; ///< 参数头末拍与最近邻配置在同一时钟沿完成。
+            S_WAIT_DESC: begin
+                if ((frame_left == 32'd0) && gray_cfg_ready && unpack_empty)
+                    state <= S_IDLE;
+                else if (!input_len[28] && !dma_fault &&
+                         (frame_left != 32'd0) &&
+                         (completed_desc != input_addr))
+                    state <= S_DESC_CMD;
             end
-            S_WAIT_ROW: begin
-                if (consumed_row == src_height)
-                    state <= S_FRAME_END; ///< 全部源图行已释放，不再发起新的DDR读取。
-                else if (produced_row != consumed_row)
-                    state <= S_ROW_CMD;
+            S_DESC_CMD: begin
+                if (axi_cmd_valid && axi_cmd_ready)
+                    state <= S_DESC_DATA;
             end
-            S_ROW_CMD: begin
-                if (rd_cmd_valid && rd_cmd_ready)
-                    state <= S_ROW_STREAM;
+            S_DESC_DATA: begin
+                if (axi_valid && axi_ready)
+                    state <= S_PAY_CMD;
             end
-            S_ROW_STREAM: begin
-                if (rd_done)
-                    state <= S_ROW_DRAIN; ///< AXI末拍完成后继续等待解包器释放该行全部字节。
+            S_PAY_CMD: begin
+                if (payload_cmd_valid && payload_cmd_ready)
+                    state <= S_PAY_DATA;
             end
-            S_ROW_DRAIN: begin
-                if (unpack_empty)
-                    state <= S_WAIT_ROW;
+            S_PAY_DATA: begin
+                if (desc_done)
+                    state <= S_WAIT_DESC;
             end
-            S_FRAME_END: begin
-                if (gray_cfg_ready)
-                    state <= S_IDLE; ///< 最近邻模块结束本帧后才允许接受下一次配置。
-            end
+            default: state <= S_IDLE;
         endcase
     end
 end
 
 /**
- * @brief 从参数头首拍提取32-bit小端宽高。
- * @details 16字节头部恰好两拍，首拍rd_last为0，末拍的保留字段不保存。
+ * @brief 在相同握手条件下维护完成索引和剩余帧字节数。
+ * @details 只有payload末拍进入PL后才递增完成索引。
  */
 always @(posedge clk) begin
     if (!rstn) begin
-        src_width  <= 32'd0;
-        src_height <= 32'd0;
-    end else if ((state == S_HDR_DATA) && rd_valid && rd_ready && !rd_last) begin
-        src_width  <= rd_data[31:0]; ///< 低地址32-bit字段为图片宽度。
-        src_height <= rd_data[63:32]; ///< 高地址32-bit字段为图片高度。
+        completed_desc <= 32'd0;
+        frame_left <= 32'd0;
+    end else if ((state == S_IDLE) && I_data_valid && I_data_ready) begin
+        completed_desc <= 32'd0;
+        frame_left <= input_addr * {3'd0, input_len} * 32'd3;
+    end else if (desc_done) begin
+        completed_desc <= completed_desc + 32'd1; ///< 末拍已存入PL，原pbuf可以由PS释放。
+        frame_left <= frame_left - desc[63:32];
     end
 end
 
 /**
- * @brief 维护当前帧已经释放的源图行数。
- * @details 空闲时等待PS将生产计数清零，再清零消费计数；
- *          AXI读完且解包器排空后释放当前消费槽。
+ * @brief 锁存单拍返回的8字节描述符。
  */
 always @(posedge clk) begin
     if (!rstn)
-        consumed_row <= 32'd0;
-    else if ((state == S_IDLE) && (produced_row == 32'd0))
-        consumed_row <= 32'd0; ///< PS清零生产计数后建立下一帧的计数关系。
-    else if ((state == S_ROW_DRAIN) && unpack_empty)
-        consumed_row <= consumed_row + 32'd1; ///< 该行已离开DDR和解包缓存，PS可以复用对应槽。
+        desc <= 64'd0;
+    else if ((state == S_DESC_DATA) && axi_valid && axi_ready)
+        desc <= axi_data;
 end
 
 /**
+ * @brief 累计AXI异常响应拍数，复位前保持统计。
+ */
+always @(posedge clk) begin
+    if (!rstn)
+        axi_err_count <= 32'd0;
+    else if (m_axi_ddr_RVALID && m_axi_ddr_RREADY &&
+             (m_axi_ddr_RRESP != 2'b00))
+        axi_err_count <= axi_err_count + 32'd1;
+end
+
+/**
+ * @brief 锁存AXI、描述符及生产索引异常，禁止后续命令。
+ */
+always @(posedge clk) begin
+    if (!rstn)
+        dma_fault <= 1'b0;
+    else if ((m_axi_ddr_RVALID && m_axi_ddr_RREADY &&
+              (m_axi_ddr_RRESP != 2'b00)) ||
+             ((state == S_PAY_CMD) && !desc_ok) ||
+             ((state == S_WAIT_DESC) &&
+              (input_addr - completed_desc > 32'd256)))
+        dma_fault <= 1'b1;
+end
+
+/**
+ * @brief 选择描述符直读或适配器payload命令，并分流返回数据。
+ */
+assign axi_cmd_valid = (state == S_DESC_CMD) ?
+                       (!input_len[28] && !dma_fault) : payload_cmd_valid;
+assign axi_cmd_addr = (state == S_DESC_CMD) ?
+                      DESC_BASE + {21'd0, completed_desc[7:0], 3'd0} :
+                      payload_cmd_addr;
+assign axi_cmd_bytes = (state == S_DESC_CMD) ? 32'd8 : payload_cmd_bytes;
+assign payload_cmd_ready = (state == S_PAY_CMD) && axi_cmd_ready;
+assign axi_ready = ((state == S_DESC_DATA) || input_len[28] || dma_fault) ?
+                   1'b1 : payload_ready; ///< 故障时排空数据，不能阻塞已发出的AXI事务。
+
+/**
  * @brief 将未使用的AXI写通道固定为空闲。
+ * @details 本设计只从DDR读取pbuf内容，不向DDR写入任何数据。
  */
 assign m_axi_ddr_AWID    = 1'b0;
 assign m_axi_ddr_AWADDR  = 32'd0;
@@ -304,25 +353,51 @@ assign m_axi_ddr_WVALID  = 1'b0;
 assign m_axi_ddr_BREADY  = 1'b1;
 
 /**
- * @brief 连接64-bit只读AXI Master。
- * @details rd_cmd_valid/ready握手提交一条读取命令；O_data_valid/ready
- *          握手返回一个64-bit数据字，O_data_keep标记连续低位有效字节。
- * @note rd_done须在本命令最后一次本地数据握手之后或同时产生，
- *       rd_cmd_ready仅在能够接受新命令时有效，参数头命令返回两拍。
+ * @brief 将任意地址的pbuf描述符转换为8字节对齐读命令和连续有效字节流。
+ * @details 描述符已由控制器读取，适配器只处理payload字节。
+ */
+axi64_unaligned_adapter u_unaligned (
+    .clk            (clk),
+    .rstn           (rstn),
+    .rd_cmd_valid   ((state == S_PAY_CMD) && desc_ok &&
+                     !input_len[28] && !dma_fault),
+    .rd_cmd_ready   (),
+    .rd_cmd_addr    (desc[31:0]),
+    .rd_cmd_bytes   (desc[63:32]),
+    .mst_cmd_valid  (payload_cmd_valid),
+    .mst_cmd_ready  (payload_cmd_ready),
+    .mst_cmd_addr   (payload_cmd_addr),
+    .mst_cmd_bytes  (payload_cmd_bytes),
+    .DATA_IN        (axi_data),
+    .I_data_valid   ((state == S_PAY_DATA) && axi_valid &&
+                     !input_len[28] && !dma_fault),
+    .I_data_ready   (payload_ready),
+    .DATA_OUT       (desc_data),
+    .O_data_keep    (desc_keep),
+    .O_data_valid   (desc_valid),
+    .O_data_ready   (unpack_ready),
+    .O_data_last    (),
+    .rd_done        (desc_done)
+);
+
+/**
+ * @brief 将适配器生成的对齐命令转换为AXI突发读取。
+ * @details AXI Master保持单命令、单突发在途，返回数据和背压通过适配器连接
+ *          至RGB解包器；Master自身的keep、last和done由适配器重新生成。
  */
 aq_axi_master_v2 u_axi (
     .ACLK          (clk),
     .ARESETN       (rstn),
-    .rd_cmd_valid  (rd_cmd_valid),
-    .rd_cmd_ready  (rd_cmd_ready),
-    .rd_cmd_addr   (rd_cmd_addr),
-    .rd_cmd_bytes  (rd_cmd_bytes),
-    .DATA_OUT      (rd_data),
-    .O_data_keep   (rd_keep),
-    .O_data_valid  (rd_valid),
-    .O_data_ready  (rd_ready),
-    .O_data_last   (rd_last),
-    .rd_done       (rd_done),
+    .rd_cmd_valid  (axi_cmd_valid),
+    .rd_cmd_ready  (axi_cmd_ready),
+    .rd_cmd_addr   (axi_cmd_addr),
+    .rd_cmd_bytes  (axi_cmd_bytes),
+    .DATA_OUT      (axi_data),
+    .O_data_keep   (),
+    .O_data_valid  (axi_valid),
+    .O_data_ready  (axi_ready),
+    .O_data_last   (),
+    .rd_done       (),
 
     .M_AXI_ARID    (m_axi_ddr_ARID),
     .M_AXI_ARADDR  (m_axi_ddr_ARADDR),
@@ -346,14 +421,16 @@ aq_axi_master_v2 u_axi (
 );
 
 /**
- * @brief 仅将图片字节流送入解包器，参数头由控制器单独处理。
+ * @brief 将跨描述符连续的字节流解包为RGB888像素流。
+ * @details 解包缓存不在描述符边界清零，因此任意pbuf分段位置都不会破坏
+ *          三字节像素边界；最近邻模块的背压经适配器传递到AXI RREADY。
  */
 axi64_rgb888_unpack_v2 u_unpack (
     .clk          (clk),
     .rstn         (rstn),
-    .DATA_IN      (rd_data),
-    .I_data_keep  (rd_keep),
-    .I_data_valid ((state == S_ROW_STREAM) && rd_valid),
+    .DATA_IN      (desc_data),
+    .I_data_keep  (desc_keep),
+    .I_data_valid (desc_valid),
     .I_data_ready (unpack_ready),
     .DATA_RGB     (rgb_data),
     .O_data_valid (rgb_valid),
@@ -362,16 +439,16 @@ axi64_rgb888_unpack_v2 u_unpack (
 );
 
 /**
- * @brief 参数头末拍到达时配置最近邻模块，行数据和握手直接输出。
- * @details 最近邻模块在28行均交付且源图尾部消费完后恢复cfg_ready，
- *          控制器无需重复缓存行数据或统计输出行数。
+ * @brief 在配置握手时锁存图片尺寸，并将RGB像素缩放、灰度化为28像素行。
+ * @details input_addr和input_len只在S_IDLE配置握手时解释为宽高；源图最后
+ *          一个像素被接收后gray_cfg_ready恢复，驱动控制器结束当前帧。
  */
 nearest_gray_v2 u_gray (
     .clk          (clk),
     .rstn         (rstn),
-    .src_width    (src_width),
-    .src_height   (src_height),
-    .cfg_valid    ((state == S_HDR_DATA) && rd_valid && rd_last),
+    .src_width    (input_addr),
+    .src_height   ({3'd0, input_len}),
+    .cfg_valid    ((state == S_IDLE) && I_data_valid && I_data_ready),
     .cfg_ready    (gray_cfg_ready),
     .DATA_RGB     (rgb_data),
     .I_data_valid (rgb_valid),

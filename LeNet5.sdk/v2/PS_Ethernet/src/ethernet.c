@@ -1,51 +1,33 @@
 /**
  * @file ethernet.c
- * @brief 通过lwIP接收RGB888图片，并按源图行写入DDR环形缓冲。
- * @details 参数头写入固定DDR地址；完整源图行写入D-Cache槽并刷新缓存，
- *          主循环读取生产计数后通过GPIO发布给PL。
+ * @brief 通过lwIP接收RGB888图片并向PL提供pbuf零拷贝描述符。
+ * @details GEM DMA已经把TCP数据写入DDR，本模块只复制12字节应用协议头；
+ *          图片payload按pbuf链节点转换为{addr,len}并保持所有权，入队后立即
+ *          扩大TCP接收窗口，PL完成读取后释放pbuf，不执行图片复制或应用层缓存刷新。
+ * @note 底层GEM接收驱动必须在把pbuf交给lwIP前使DMA写入范围的CPU缓存失效。
  */
 
 #include <string.h>
 #include "lwip/tcp.h"
-#include "xil_cache.h"
-#include "xil_io.h"
+#include "lwip/tcp_impl.h"
 #include "ethernet.h"
 
 /**
- * @name DDR环形行缓冲参数
- * @brief 地址、槽跨度和环深须与PL端preprocessing_v2保持一致。
- * @{
- */
-#define IMAGE_DDR_BASE   0x10000000U
-#define IMAGE_HDR_SIZE   16U
-#define D_CACHE_BASE     0x10001000U
-#define ROW_SLOT_STRIDE  5760U
-#define ROW_RING_DEPTH   8U
-/** @} */
-
-/**
  * @name 图片和网络参数
- * @brief 输入尺寸沿用预处理模块限制，TCP协议头固定为12字节。
+ * @brief 输入尺寸沿用预处理模块限制，应用协议头固定为12字节。
  * @{
  */
-#define IMAGE_MIN_WIDTH  28U
-#define IMAGE_MIN_HEIGHT 28U
-#define IMAGE_MAX_WIDTH  1920U
-#define IMAGE_MAX_HEIGHT 1080U
-#define TCP_PORT         6001U
+#define IMAGE_MIN_WIDTH   28U
+#define IMAGE_MIN_HEIGHT  28U
+#define IMAGE_MAX_WIDTH   1920U
+#define IMAGE_MAX_HEIGHT  1080U
+#define FRAME_HEADER_SIZE 12U
+#define TCP_PORT          6001U
 /** @} */
 
 /**
- * @name TCP pbuf队列参数
- * @brief 队列深度覆盖一个65535字节TCP接收窗口中的全部MSS数据段。
- * @{
- */
-#define PBUF_QUEUE_DEPTH 64U
-/** @} */
-
-/**
- * @name 接收时间
- * @brief 供主循环统计首字节到最后一行发布的接收时间。
+ * @name 当前帧接收时间
+ * @brief 供主循环统计首个TCP字节到最后一个图片字节进入FIFO的时间。
  * @{
  */
 XTime rx_start;
@@ -53,56 +35,54 @@ XTime rx_end;
 /** @} */
 
 /**
- * @name TCP接收诊断统计
- * @brief 统计值自系统启动后累计，用于定位pbuf队列和refused_data等待。
- * @{
+ * @brief PL可读取的8字节小端描述符。
  */
-u32 pbuf_queue_full_cnt;
-u32 pbuf_queue_max_cnt;
-u32 refused_retry_cnt;
-/** @} */
+struct rx_desc {
+    u32 addr;
+    u32 len;
+};
 
 /**
- * @name TCP连接和待处理数据
- * @brief pbuf_queue保存回调交付的数据链，pbuf_offset记录队首已处理字节。
+ * @brief PS独占的pbuf链所有权和入队时间。
+ * @details 只在同一回调的末描述符槽位保存链头，不把CPU指针交给PL。
+ */
+struct rx_owner {
+    struct pbuf *p;
+    XTime queued_at;
+};
+
+/**
+ * @name DDR描述符环与PS回收状态
+ * @brief prod和cons为累计写入、回收索引，数组访问时才截取低位。
  * @{
  */
 static struct tcp_pcb *client;
-static struct pbuf *pbuf_queue[PBUF_QUEUE_DEPTH];
-static u8 pbuf_rd_idx;
-static u8 pbuf_wr_idx;
-static u8 pbuf_count;
-static u16_t pbuf_offset;
+static volatile struct rx_desc desc_ring[RX_DESC_DEPTH]
+    __attribute__((section(".rx_desc"), aligned(8)));
+static struct rx_owner owners[RX_DESC_DEPTH];
+static u32 prod;
+static u32 cons;
+static struct pbuf *refused_p;
+static struct rx_stats stats;
 /** @} */
 
 /**
- * @name 图片参数和行组装状态
- * @brief header保存PC协议头，row_offset记录当前生产槽已经写入的字节数。
+ * @name 当前帧协议和接收状态
+ * @brief payload_left记录尚未进入描述符FIFO的图片有效字节数。
  * @{
  */
-static u8 header[12];
+static u8 frame_header[FRAME_HEADER_SIZE];
 static u16_t header_bytes;
-static u32 src_width;
-static u32 src_height;
-static u32 row_bytes;
-static u32 row_offset;
-/** @} */
-
-/**
- * @name 环形缓冲计数和帧状态
- * @brief produced_row由本模块递增，consumed_row由主循环从PL状态GPIO更新。
- * @{
- */
-static u32 produced_row;
-static u32 consumed_row;
+static u32 frame_width;
+static u32 frame_height;
+static u32 payload_left;
 static int config_ready;
-static int row_enabled;
 static int rx_done;
 static int rx_error;
 /** @} */
 
 /**
- * @brief 读取协议头中的32-bit小端整数。
+ * @brief 读取应用协议头中的32-bit小端整数。
  * @param data 字段最低地址字节指针。
  * @return 转换后的无符号32-bit整数。
  */
@@ -113,166 +93,158 @@ static u32 read_le32(const u8 *data)
 }
 
 /**
- * @brief 释放队列中全部pbuf并复位队列读写状态。
+ * @brief 统计一个pbuf链需要占用的描述符数量。
+ * @param p pbuf链头。
+ * @param skip 链首需要跳过的协议头字节数。
+ * @param limit 本次最多纳入描述符的有效字节数。
+ * @return 非空有效范围对应的pbuf链节点数量。
+ * @details 本函数只读pbuf，用于在接收回调修改状态前完成FIFO容量检查。
  */
-static void clear_pbuf_queue(void)
+static u16_t count_required_desc(struct pbuf *p, u16_t skip, u32 limit)
 {
-    while (pbuf_count != 0U) {
-        pbuf_free(pbuf_queue[pbuf_rd_idx]); ///< 仅释放已经由接收回调交付本模块的数据链。
-        pbuf_queue[pbuf_rd_idx] = NULL;
-        pbuf_rd_idx = (pbuf_rd_idx + 1U) % PBUF_QUEUE_DEPTH;
-        pbuf_count--;
-    }
+    struct pbuf *q;
+    u16_t offset;
+    u16_t count;
+    u16_t required = 0U;
 
-    pbuf_rd_idx = 0U;
-    pbuf_wr_idx = 0U;
-    pbuf_count = 0U;
-    pbuf_offset = 0U;
+    for (q = p; (q != NULL) && (limit != 0U); q = q->next) {
+        offset = (skip < q->len) ? skip : q->len;
+        skip -= offset;
+        count = q->len - offset;
+        if (count > limit)
+            count = (u16_t)limit;
+        if (count == 0U)
+            continue;
+
+        required++;
+        limit -= count;
+    }
+    return required;
 }
 
 /**
- * @brief 清除当前帧状态并释放接收队列持有的全部pbuf。
+ * @brief 释放描述符环中持有的全部pbuf链并清除累计索引。
+ * @note 只有确认PL已复位或不存在在途读取时才能调用。
+ */
+static void clear_desc_ring(void)
+{
+    while (cons != prod) {
+        if (owners[cons & (RX_DESC_DEPTH - 1U)].p != NULL)
+            pbuf_free(owners[cons & (RX_DESC_DEPTH - 1U)].p);
+        owners[cons & (RX_DESC_DEPTH - 1U)].p = NULL;
+        cons++;
+    }
+
+    prod = 0U;
+    cons = 0U;
+    refused_p = NULL;
+}
+
+/**
+ * @brief 清除当前帧状态。
+ * @note 调用方必须保证PL不再访问FIFO中任何pbuf地址。
  */
 static void reset_frame(void)
 {
-    clear_pbuf_queue();
+    clear_desc_ring();
     header_bytes = 0U;
-    src_width = 0U;
-    src_height = 0U;
-    row_bytes = 0U;
-    row_offset = 0U;
-    produced_row = 0U;
-    consumed_row = 0U;
+    frame_width = 0U;
+    frame_height = 0U;
+    payload_left = 0U;
     config_ready = 0;
-    row_enabled = 0;
     rx_done = 0;
     rx_error = 0;
+    memset(&stats, 0, sizeof(stats));
 }
 
 /**
- * @brief 释放待处理数据并锁定异常帧的DDR槽所有权。
- * @details produced_row和consumed_row保持不变，主循环复位PL后显式取消本帧。
+ * @brief 校验并解析完整的应用协议头。
+ * @return 0表示协议头合法，-1表示标识或尺寸不合法。
  */
-static void latch_rx_error(void)
+static int parse_frame_header(void)
 {
-    clear_pbuf_queue();
-    rx_error = 1; ///< 异常帧保持锁定，防止新连接覆盖PL仍可能占用的槽。
+    if (memcmp(frame_header, "RGB8", 4U) != 0)
+        return -1;
+
+    frame_width = read_le32(frame_header + 4U);
+    frame_height = read_le32(frame_header + 8U);
+    if ((frame_width < IMAGE_MIN_WIDTH) ||
+        (frame_width > IMAGE_MAX_WIDTH) ||
+        (frame_height < IMAGE_MIN_HEIGHT) ||
+        (frame_height > IMAGE_MAX_HEIGHT))
+        return -1;
+
+    payload_left = frame_width * frame_height * 3U;
+    config_ready = 1; ///< 宽高和剩余长度建立完成后才允许主循环配置PL。
+    return 0;
 }
 
 /**
- * @brief 释放已经完全处理的队首pbuf并推进读指针。
+ * @brief 将pbuf链中协议头之后的图片数据追加到描述符FIFO。
+ * @param p 当前接收回调交付的pbuf链头。
+ * @param skip 链首已经由PS处理的协议头字节数。
+ * @return 0表示成功，-1表示本次数据超过当前帧声明的图片长度。
+ * @details 调用前已经完成容量检查，因此本函数不会因FIFO空间不足而部分入队；
+ *          成功入队后归还TCP接收窗口，pbuf所有权保留至PL读取完成。
  */
-static void release_head_pbuf(void)
+static int enqueue_pbuf(struct pbuf *p, u16_t skip)
 {
-    pbuf_free(pbuf_queue[pbuf_rd_idx]);
-    pbuf_queue[pbuf_rd_idx] = NULL;
-    pbuf_rd_idx = (pbuf_rd_idx + 1U) % PBUF_QUEUE_DEPTH;
-    pbuf_count--; ///< 完整处理后才释放队首，保证未确认数据始终可继续读取。
-    pbuf_offset = 0U;
-}
-
-/**
- * @brief 处理已经排队且当前环形缓冲能够容纳的TCP字节。
- * @return 0表示处理完成或因环满暂停，-1表示协议或pbuf复制错误。
- */
-static int process_rx(void)
-{
-    struct pbuf *p;
-    u16_t remaining;
+    struct pbuf *q;
+    u16_t offset;
     u16_t count;
-    u32 slot_addr;
+    u32 data_bytes = p->tot_len - skip;
 
-    while (pbuf_count != 0U) {
-        p = pbuf_queue[pbuf_rd_idx];
+    if (data_bytes > payload_left)
+        return -1;
+    if (data_bytes == 0U) {
+        tcp_recved(client, p->tot_len);
+        pbuf_free(p); ///< 仅包含协议头的pbuf不需要等待PL。
+        return 0;
+    }
 
-        while (pbuf_offset < p->tot_len) {
-            remaining = p->tot_len - pbuf_offset;
+    for (q = p; (q != NULL) && (data_bytes != 0U); q = q->next) {
+        offset = (skip < q->len) ? skip : q->len;
+        skip -= offset;
+        count = q->len - offset;
+        if (count > data_bytes)
+            count = (u16_t)data_bytes;
+        if (count == 0U)
+            continue;
 
-            if (header_bytes < sizeof(header)) {
-                count = sizeof(header) - header_bytes;
-                if (count > remaining)
-                    count = remaining;
-                if (pbuf_copy_partial(p, header + header_bytes,
-                                      count, pbuf_offset) != count)
-                    return -1;
+        desc_ring[prod & (RX_DESC_DEPTH - 1U)].addr =
+            (u32)(UINTPTR)((u8 *)q->payload + offset);
+        desc_ring[prod & (RX_DESC_DEPTH - 1U)].len = count;
+        owners[prod & (RX_DESC_DEPTH - 1U)].p = NULL;
+        prod++;
+        data_bytes -= count;
+        payload_left -= count;
+    }
 
-                header_bytes += count;
-                pbuf_offset += count;
-                tcp_recved(client, count);
-                if (header_bytes != sizeof(header))
-                    continue;
-
-                src_width = read_le32(header + 4U);
-                src_height = read_le32(header + 8U);
-                if ((memcmp(header, "RGB8", 4U) != 0) ||
-                    (src_width < IMAGE_MIN_WIDTH) ||
-                    (src_width > IMAGE_MAX_WIDTH) ||
-                    (src_height < IMAGE_MIN_HEIGHT) ||
-                    (src_height > IMAGE_MAX_HEIGHT))
-                    return -1;
-
-                row_bytes = src_width * 3U;
-                Xil_Out32(IMAGE_DDR_BASE, src_width);
-                Xil_Out32(IMAGE_DDR_BASE + 4U, src_height);
-                Xil_Out32(IMAGE_DDR_BASE + 8U, 0U);
-                Xil_Out32(IMAGE_DDR_BASE + 12U, 0U);
-                Xil_DCacheFlushRange(IMAGE_DDR_BASE, IMAGE_HDR_SIZE);
-                dmb();
-                config_ready = 1; ///< 参数头对PL可见后才允许主循环启动本帧。
-                return 0; ///< 保留队列中的像素数据，等待PL完成帧启动握手。
-            }
-
-            if (!row_enabled)
-                return 0; ///< 主循环确认PL启动前，只保留像素数据而不生产DDR行。
-            if (rx_done)
-                return -1;
-            if ((produced_row - consumed_row) >= ROW_RING_DEPTH)
-                return 0; ///< 环满时保留未处理pbuf，等待PL释放行槽。
-
-            count = row_bytes - row_offset;
-            if (count > remaining)
-                count = remaining;
-            slot_addr = D_CACHE_BASE +
-                        (produced_row % ROW_RING_DEPTH) * ROW_SLOT_STRIDE;
-            if (pbuf_copy_partial(p,
-                                  (void *)(UINTPTR)(slot_addr + row_offset),
-                                  count, pbuf_offset) != count)
-                return -1;
-
-            pbuf_offset += count;
-            row_offset += count;
-            tcp_recved(client, count);
-            if (row_offset != row_bytes)
-                continue;
-
-            Xil_DCacheFlushRange(slot_addr, row_bytes);
-            dmb();
-            produced_row++; ///< 行数据对PL可见后再发布新的生产计数。
-            row_offset = 0U;
-            if (produced_row == src_height) {
-                if (pbuf_offset != p->tot_len)
-                    return -1;
-                XTime_GetTime(&rx_end);
-                rx_done = 1; ///< 最后一行已经发布，等待分类结果后再复位帧状态。
-                break;
-            }
-        }
-
-        release_head_pbuf();
+    owners[(prod - 1U) & (RX_DESC_DEPTH - 1U)].p = p;
+    XTime_GetTime(&owners[(prod - 1U) & (RX_DESC_DEPTH - 1U)].queued_at);
+    if (prod - cons > stats.queue_max)
+        stats.queue_max = prod - cons;
+    tcp_recved(client, p->tot_len); ///< 数据已由FIFO接管，归还TCP窗口而不释放pbuf。
+    if (payload_left == 0U) {
+        XTime_GetTime(&rx_end);
+        rx_done = 1; ///< 最后一个图片字节已进入FIFO，不代表PL已经处理完成。
     }
     return 0;
 }
 
 /**
- * @brief 复位帧状态并中止当前TCP连接。
+ * @brief 释放当前回调pbuf并中止TCP连接。
+ * @details 已进入FIFO的旧pbuf继续保持，等待主循环复位PL后统一释放。
  */
-static void abort_client(void)
+static void reject_pbuf(struct pbuf *p)
 {
     struct tcp_pcb *pcb = client;
 
+    pbuf_free(p);
     client = NULL;
-    if (config_ready)
-        latch_rx_error();
+    refused_p = NULL;
+    if (config_ready || (prod != cons))
+        rx_error = 1; ///< 锁定描述符所有权，禁止新连接覆盖PL可能仍在读取的内存。
     else
         reset_frame();
     if (pcb != NULL)
@@ -289,57 +261,96 @@ static void recv_error(void *arg, err_t err)
     (void)arg;
     (void)err;
     client = NULL;
-    if (config_ready)
-        latch_rx_error();
+    refused_p = NULL;
+    if (config_ready || (prod != cons))
+        rx_error = 1;
     else
         reset_frame();
 }
 
 /**
- * @brief 接收TCP数据并推进DDR行生产者。
+ * @brief 接收TCP数据并将图片payload转换为pbuf描述符。
  * @param arg 未使用的回调参数。
  * @param pcb 当前TCP连接。
- * @param p 新到达的pbuf；NULL表示远端关闭连接。
+ * @param p 新到达的pbuf链；NULL表示远端关闭连接。
  * @param err lwIP接收状态。
- * @return ERR_OK表示数据已由本模块持有，ERR_ABRT表示连接已中止。
+ * @return ERR_OK表示数据已接管，ERR_MEM表示FIFO暂满，ERR_ABRT表示连接已中止。
  */
 static err_t recv_callback(void *arg, struct tcp_pcb *pcb,
                            struct pbuf *p, err_t err)
 {
+    u16_t header_left;
+    u16_t skip = 0U;
+    u16_t required;
+
     (void)arg;
     if (p == NULL) {
         tcp_recv(pcb, NULL);
         tcp_err(pcb, NULL);
         client = NULL;
-        if (config_ready)
-            latch_rx_error();
+        refused_p = NULL;
+        if (config_ready || (prod != cons))
+            rx_error = 1;
         else
-            reset_frame(); ///< 帧间正常断开没有PL槽所有权，可直接开放新连接。
+            reset_frame();
         if (tcp_close(pcb) != ERR_OK) {
             tcp_abort(pcb);
             return ERR_ABRT;
         }
         return ERR_OK;
     }
+
     if ((err != ERR_OK) || rx_done || rx_error) {
-        pbuf_free(p);
-        abort_client();
+        reject_pbuf(p);
         return ERR_ABRT;
     }
-    if (pbuf_count == PBUF_QUEUE_DEPTH) {
-        pbuf_queue_full_cnt++; ///< 记录因应用队列满而返回ERR_MEM的次数。
-        return ERR_MEM; ///< 队列满时不释放pbuf，由lwIP持有并在窗口可用后重投。
+
+    if (p == refused_p)
+        stats.refused_retry++; ///< 每次实际重新投递均计数，包含再次返回ERR_MEM。
+
+    header_left = (header_bytes < FRAME_HEADER_SIZE) ?
+                  (FRAME_HEADER_SIZE - header_bytes) : 0U;
+    required = count_required_desc(
+        p, header_left, config_ready ? payload_left : 0xFFFFFFFFU);
+    if (required > RX_DESC_DEPTH) {
+        reject_pbuf(p); ///< 单次链本身超过环容量，拒绝永久无法成功的重试。
+        return ERR_ABRT;
+    }
+    if (required > RX_DESC_DEPTH - (prod - cons)) {
+        if (p != refused_p)
+            stats.queue_full++;
+        stats.err_mem++;
+        refused_p = p;
+        return ERR_MEM; ///< 不修改帧状态或pbuf，保证重试可以完整重新执行。
+    }
+    refused_p = NULL;
+
+    if (header_bytes == 0U)
+        XTime_GetTime(&rx_start);
+
+    if (header_left != 0U) {
+        skip = (header_left < p->tot_len) ? header_left : p->tot_len;
+        if (pbuf_copy_partial(p, frame_header + header_bytes,
+                              skip, 0U) != skip) {
+            reject_pbuf(p);
+            return ERR_ABRT;
+        }
+        header_bytes += skip;
+        if ((header_bytes == FRAME_HEADER_SIZE) &&
+            (parse_frame_header() != 0)) {
+            reject_pbuf(p);
+            return ERR_ABRT;
+        }
     }
 
-    if ((header_bytes == 0U) && (pbuf_count == 0U))
-        XTime_GetTime(&rx_start);
-    pbuf_queue[pbuf_wr_idx] = p; ///< 返回ERR_OK后由本模块持有该pbuf链。
-    pbuf_wr_idx = (pbuf_wr_idx + 1U) % PBUF_QUEUE_DEPTH;
-    pbuf_count++;
-    if (pbuf_count > pbuf_queue_max_cnt)
-        pbuf_queue_max_cnt = pbuf_count; ///< 保存系统启动以来的队列最高占用量。
-    if (process_rx() != 0) {
-        abort_client();
+    if (!config_ready) {
+        tcp_recved(client, p->tot_len);
+        pbuf_free(p); ///< 协议头尚未收齐，本pbuf没有PL需要读取的数据。
+        return ERR_OK;
+    }
+
+    if (enqueue_pbuf(p, skip) != 0) {
+        reject_pbuf(p);
         return ERR_ABRT;
     }
     return ERR_OK;
@@ -369,7 +380,7 @@ static err_t accept_callback(void *arg, struct tcp_pcb *pcb, err_t err)
 
 /**
  * @brief 创建并监听图片接收TCP端口。
- * @return 0表示初始化成功，-1表示PCB创建或监听失败。
+ * @return 0表示初始化成功，-1表示PCB创建、绑定或监听失败。
  */
 int ethernet_init(void)
 {
@@ -387,14 +398,15 @@ int ethernet_init(void)
         tcp_abort(pcb);
         return -1;
     }
+
     tcp_accept(listener, accept_callback);
     reset_frame();
     return 0;
 }
 
 /**
- * @brief 返回参数头是否已经写入DDR并完成缓存刷新。
- * @return 非0表示主循环可以启动PL处理当前帧。
+ * @brief 返回应用协议头是否已经解析完成。
+ * @return 非0表示帧宽高有效。
  */
 int ethernet_frame_config_ready(void)
 {
@@ -402,8 +414,8 @@ int ethernet_frame_config_ready(void)
 }
 
 /**
- * @brief 返回当前图片的全部源图行是否已经发布。
- * @return 非0表示网络帧接收完成。
+ * @brief 返回全部图片字节是否已经进入描述符FIFO。
+ * @return 非0表示网络接收完成。
  */
 int ethernet_frame_rx_done(void)
 {
@@ -411,8 +423,8 @@ int ethernet_frame_rx_done(void)
 }
 
 /**
- * @brief 返回当前帧是否因网络、协议或PL计数异常而终止。
- * @return 非0表示主循环须先复位PL，再取消当前帧。
+ * @brief 返回当前帧是否发生错误。
+ * @return 非0表示主循环须复位PL并取消当前帧。
  */
 int ethernet_frame_rx_error(void)
 {
@@ -420,49 +432,88 @@ int ethernet_frame_rx_error(void)
 }
 
 /**
- * @brief 返回当前帧已经发布给PL的源图行数。
- * @return 从0开始单调递增的生产计数。
+ * @brief 返回协议头解析得到的源图宽度。
+ * @return 当前帧像素宽度。
  */
-u32 ethernet_produced_row(void)
+u32 ethernet_frame_width(void)
 {
-    return produced_row;
+    return frame_width;
 }
 
 /**
- * @brief 在调用tcp_fasttmr前统计其是否需要重投refused_data。
- * @details 本函数只采集状态，不调用lwIP内部重投接口，也不改变TCP行为。
+ * @brief 返回协议头解析得到的源图高度。
+ * @return 当前帧像素高度。
  */
-void ethernet_note_fast_tmr(void)
+u32 ethernet_frame_height(void)
 {
-    if ((client != NULL) && (client->refused_data != NULL))
-        refused_retry_cnt++; ///< 每个实际等待快速定时器的周期计数一次。
+    return frame_height;
 }
 
 /**
- * @brief 确认PL已启动、更新消费计数并继续处理保留数据。
- * @param pl_consumed_row 从状态GPIO读取的PL消费计数。
- * @details 参数头就绪前调用无效；首次合法调用允许接收层开始生产DDR行。
+ * @brief 返回DDR环生产索引，由主循环执行屏障后批量发布。
  */
-void ethernet_service_rx(u32 pl_consumed_row)
+u32 ethernet_desc_prod(void)
 {
-    if (rx_error || !config_ready)
+    return prod;
+}
+
+/**
+ * @brief 返回PS独占的当前帧统计。
+ */
+const struct rx_stats *ethernet_rx_stats(void)
+{
+    return &stats;
+}
+
+/**
+ * @brief 根据PL累计完成索引批量回收描述符，并重试已拒收的pbuf链。
+ * @param pl_completed_desc PL返回的当前帧完成描述符数量。
+ */
+void ethernet_service_rx(u32 pl_completed_desc)
+{
+    XTime now;
+
+    if (rx_error)
         return;
-    if ((pl_consumed_row < consumed_row) ||
-        (pl_consumed_row > produced_row)) {
-        abort_client();
+    if (pl_completed_desc - cons > prod - cons) {
+        rx_error = 1; ///< 拒绝回退或越过生产进度的完成索引。
         return;
     }
 
-    consumed_row = pl_consumed_row;
-    row_enabled = 1; ///< 首次合法服务调用表示PL帧启动握手已经完成。
-    if ((client != NULL) && (pbuf_count != 0U) && !rx_done &&
-        (process_rx() != 0))
-        abort_client();
+    if (cons != pl_completed_desc)
+        XTime_GetTime(&now);
+    while (cons != pl_completed_desc) {
+        if (owners[cons & (RX_DESC_DEPTH - 1U)].p != NULL) {
+            if (now - owners[cons & (RX_DESC_DEPTH - 1U)].queued_at >
+                stats.pbuf_hold_max)
+                stats.pbuf_hold_max =
+                    now - owners[cons & (RX_DESC_DEPTH - 1U)].queued_at;
+            pbuf_free(owners[cons & (RX_DESC_DEPTH - 1U)].p);
+            owners[cons & (RX_DESC_DEPTH - 1U)].p = NULL;
+        }
+        cons++;
+    }
+
+    if ((client != NULL) && (client->refused_data != NULL) &&
+        (count_required_desc(client->refused_data,
+            (header_bytes < FRAME_HEADER_SIZE) ?
+            FRAME_HEADER_SIZE - header_bytes : 0U,
+            config_ready ? payload_left : 0xFFFFFFFFU) <=
+         RX_DESC_DEPTH - (prod - cons)))
+        tcp_process_refused_data(client); ///< 空间足够立即重试，避免等待定时器。
 }
 
 /**
- * @brief 在主循环完成PL异常复位后取消当前帧。
- * @details 活动连接随异常帧中止，避免残留TCP字节被解释为下一帧。
+ * @brief 返回网络接收和描述符回收是否均已完成。
+ * @return 非0表示没有任何pbuf仍由当前帧持有。
+ */
+int ethernet_frame_drained(void)
+{
+    return rx_done && (cons == prod);
+}
+
+/**
+ * @brief 在PL停止访问DDR后取消异常帧。
  */
 void ethernet_cancel_frame(void)
 {
@@ -471,21 +522,29 @@ void ethernet_cancel_frame(void)
     client = NULL;
     if (pcb != NULL)
         tcp_abort(pcb);
-    reset_frame(); ///< PL已复位后才能清零计数并重新开放DDR行槽。
+    reset_frame(); ///< 调用方已复位PL，此时可以安全释放所有残留pbuf。
 }
 
 /**
- * @brief 向PC返回分类编号，并在发送成功后释放当前帧状态。
+ * @brief 向PC返回分类编号，保留当前帧状态供主循环打印统计。
  * @param result 0至9的分类编号。
- * @return 非0表示结果已提交给TCP发送队列。
+ * @return 非0表示结果已经提交给TCP发送队列。
  */
 int ethernet_reply(u8 result)
 {
-    if ((client == NULL) || !rx_done || rx_error)
+    if ((client == NULL) || rx_error || !ethernet_frame_drained())
         return 0;
     if (tcp_write(client, &result, 1U, TCP_WRITE_FLAG_COPY) != ERR_OK)
         return 0;
+
     tcp_output(client);
-    reset_frame(); ///< 结果提交后将生产计数清零，开始下一帧前等待PL同步清零。
     return 1;
+}
+
+/**
+ * @brief 回复、统计输出和PL复位完成后开放下一帧。
+ */
+void ethernet_finish_frame(void)
+{
+    reset_frame();
 }

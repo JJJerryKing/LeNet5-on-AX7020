@@ -5,7 +5,7 @@ from random import Random
 
 import matplotlib.pyplot as plt
 
-RESULT_DIR = Path(__file__).with_name("pipeline_v7")
+RESULT_DIR = Path(__file__).with_name("pipeline_v8")
 
 
 def main():
