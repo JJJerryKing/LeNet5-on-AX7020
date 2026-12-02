@@ -1,8 +1,8 @@
 # LeNet5 on AX7020
 
-基于 Xilinx Zynq-7000 AX7020（XC7Z020-1CLG400）的 LeNet-5 FPGA 推理工程。PS基于LwIP TCP接收可变尺寸RGB图片及宽高，写入固定DDR并刷新缓存；PL通过AXI Master读取图片，完成灰度化、缩放到28×28及LeNet推理；PS和PL进一步流水线化，PS收到一行就写一行，PL就处理一行，处理完就等待下一行；推理结束后产生中断，PS读取result并转发给PC；PL中的预处理模块使用verilog而不是HLS。
+基于 Xilinx Zynq-7000 AX7020（XC7Z020-1CLG400）的 LeNet-5 FPGA 推理工程，支持28×28至1920×1080的RGB888输入。PC通过TCP发送图片及宽高；PS解析应用协议头，将已经由GEM DMA写入DDR的pbuf转换为8字节 `{addr,len}` 描述符，无需再次复制图片payload或执行应用层payload缓存刷新；PL通过AXI Master直接读取图片，使用Verilog完成灰度化、缩放到28×28及LeNet推理；推理结束后产生中断，PS读取分类结果并返回PC。底层GEM驱动仍负责DMA接收缓存一致性维护。
 
-当前版本为 **v2.1**，支持28×28至1920×1080的RGB888输入。PS将完整源图行写入8槽DDR环形缓冲，刷新缓存后通过GPIO发布`produced_row`；PL处理完成后更新`consumed_row`，PS据此复用槽位。版本变更见[更新日志](CHANGELOG.md)。
+当前开发实现采用256项DDR描述符环。PS批量写入描述符并通过GPIO发布生产索引，PL自主消费并返回累计完成索引，PS据此批量释放pbuf，不再逐描述符握手。描述符区使用独立非缓存DDR段；系统提供队列占用、拒收重试、pbuf持有时间及AXI响应错误统计，并支持异常停止与读事务排空。历史v2.1使用8槽DDR行缓冲及 `produced_row/consumed_row` 接口，与当前实现不同；历史版本变更见[更新日志](CHANGELOG.md)。
 
 ## 环境要求
 
@@ -18,11 +18,20 @@
 ```text
 LeNet5.xpr                          Vivado 工程入口，默认顶层 design_1_v2_wrapper
 LeNet5.srcs/sources_1/
-├── new/                            PL 端 RTL、测试程序和报告
-│   ├── preprocessing_v2/           Verilog 预处理模块及 PL_v2 顶层
+├── new/                            PL 端 RTL、历史测试程序和报告
+│   ├── preprocessing_v2/           当前 DDR 描述符环预处理实现
+│   │   ├── PL_v2.v                 PL 顶层，连接预处理、LeNet 及 DMA 状态
+│   │   ├── preprocessing_v2.v      描述符环消费、AXI 读取、错误统计及异常排空
+│   │   ├── axi64_unaligned_adapter.v  任意字节地址的 64 位 AXI 读取适配
+│   │   ├── axi64_rgb888_unpack_v2.v   跨拍、跨描述符的 RGB888 字节重组
+│   │   ├── aq_axi_master_v2.v      64 位只读 AXI Master
+│   │   ├── nearest_gray_v2.v       最近邻缩放及灰度化
+│   │   └── update_desc_ring.tcl    更新描述符环所需的 Vivado 连接
 │   ├── coe/                        LeNet 权重、偏置等存储器初始化数据
 │   └── PC/                         Ethernet/UART 客户端及测试图片
-│       └── test/delay_ethernet/     延迟采集、绘图及各版本测试结果
+│       └── test/delay_ethernet/     延迟采集、绘图及历史测试结果
+│           ├── pipeline_v7/        历史行缓冲方案的延迟数据与图片
+│           └── pipeline_v8/        历史逐描述符握手方案的延迟数据与图片
 ├── ip/                             权重/偏置 ROM 及旧版 HLS IP 配置
 └── bd/
     ├── design_1_v2/                Verilog 预处理版 Block Design 及 HDL Wrapper
@@ -30,16 +39,21 @@ LeNet5.srcs/sources_1/
     └── mref/                       PL、PL_v2 的模块引用元数据
 LeNet5.sdk/
 ├── v2/
-│   ├── PS_Ethernet/                当前 PS 网络应用、PL 调度及链接脚本
-│   ├── PS_Ethernet_bsp/            当前 BSP 配置，包含 lwIP 接收窗口等设置
+│   ├── PS_Ethernet/src/
+│   │   ├── ethernet.c / ethernet.h TCP 接收、描述符环、pbuf 回收及统计
+│   │   ├── main.c                 帧配置、生产索引发布及异常恢复
+│   │   └── lscript.ld             独立 DDR 描述符区的链接布局
+│   ├── PS_Ethernet_bsp/            BSP 配置：TCP 窗口 65535、pbuf 池 512
 │   └── patches/                    网口 DMA 接收缓存修复补丁及应用说明
 ├── PS_Ethernet/                    旧版 PS 网络应用
 ├── PS_Ethernet_bsp/                旧版 BSP 配置
 └── PS/                             旧 UART 方案源码
 hls/                                旧版 HLS 预处理源码、构建脚本及导出 IP
-sw_repo/sw_services/lwip141_v2_1/   项目本地 lwIP 库，包含 DMA 接收缓存修复
-docs/                              DDR 行环形缓冲流水设计说明
+sw_repo/sw_services/lwip141_v2_1/   本地 lwIP 1.4.1（BSP 库版本 2.1），含 DMA 缓存修复
+docs/                              历史 DDR 行环形缓冲流水设计说明
 ```
+
+现有 `pipeline_v7/` 和 `pipeline_v8/` 是历史采集结果，不代表当前DDR描述符环实现的性能或正确性。BSP参数修改后须重新生成BSP才能生效。
 
 更详细的网络结构和各模块实现思路见 [`LeNet5.srcs/sources_1/new/README.md`](LeNet5.srcs/sources_1/new/README.md)。
 

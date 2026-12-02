@@ -23,7 +23,8 @@ _UNDEF_STACK_SIZE = DEFINED(_UNDEF_STACK_SIZE) ? _UNDEF_STACK_SIZE : 1024;
 
 MEMORY
 {
-   ps7_ddr_0 : ORIGIN = 0x100000, LENGTH = 0x3FF00000
+   ps7_ddr_0 : ORIGIN = 0x100000, LENGTH = 0x3FE00000
+   rx_desc_ddr : ORIGIN = 0x3FF00000, LENGTH = 0x100000
    ps7_qspi_linear_0 : ORIGIN = 0xFC000000, LENGTH = 0x1000000
    ps7_ram_0 : ORIGIN = 0x0, LENGTH = 0x30000
    ps7_ram_1 : ORIGIN = 0xFFFF0000, LENGTH = 0xFE00
@@ -37,6 +38,11 @@ ENTRY(_vector_table)
 
 SECTIONS
 {
+/* Dedicated 1 MiB MMU section; the 8-byte descriptors are CPU non-cacheable. */
+.rx_desc (NOLOAD) : {
+   KEEP (*(.rx_desc))
+} > rx_desc_ddr
+
 .text : {
    KEEP (*(.vectors))
    *(.boot)

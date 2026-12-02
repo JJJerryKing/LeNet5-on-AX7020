@@ -1,24 +1,13 @@
 /**
  * @file PL_v2.v
- * @brief 集成纯Verilog图像预处理与LeNet分类网络。
- * @details 参数头和DDR环形行缓冲中的RGB888数据经64-bit AXI读取，
- *          转换为28x28灰度行后送入LeNet。顶层仅连接子模块，
- *          外部输入握手表示整帧请求，输出握手表示分类结果确认。
+ * @brief 集成pbuf描述符预处理与LeNet分类网络。
+ * @details PS通过复用输入接口提交帧尺寸或DDR描述符环生产索引，预处理模块
+ *          直接从pbuf所在DDR地址读取RGB888数据，转换为28x28灰度行后
+ *          送入LeNet。顶层仅连接子模块，不保存描述符或图像状态。
  * @note 预处理输出固定为28列、13-bit、单通道，对应参数须保持
  *       LINE_LEN=28、QUANT_SIZE=13、CHANNEL_I_1=1；分类网络沿用10类配置。
  */
 module PL_v2 #(
-    /**
-     * @name DDR环形行缓冲参数
-     * @brief 参数头和行槽基址均须8字节对齐；槽跨度和环深须与PS保持一致。
-     * @{
-     */
-    parameter [31:0]  DDR_BASE_ADDR   = 32'h1000_0000,
-    parameter [31:0]  D_CACHE_BASE    = 32'h1000_1000,
-    parameter [31:0]  ROW_SLOT_STRIDE = 32'd5760,
-    parameter integer ROW_RING_DEPTH  = 8,
-    /** @} */
-
     /**
      * @name 网络数值位宽参数
      * @brief 保持原LeNet量化数据与权重位宽。
@@ -61,23 +50,21 @@ module PL_v2 #(
     /** @} */
 
     /**
-     * @name 整帧请求接口
-     * @brief I_data_valid与I_data_ready同时为高时接受一帧请求。
-     * @details I_data_ready表示预处理模块可接受下一帧，不表示分类结果已确认。
+     * @name 配置与描述符输入接口
+     * @brief 配置阶段输入宽高，处理阶段input_addr表示生产索引、input_len[28]请求停止。
+     * @details I_data_valid与I_data_ready同时为高时接受当前输入；
+     *          completed_desc返回payload完成索引；dma_idle用于安全停止确认，
+     *          dma_fault及axi_err_count分别返回异常状态和AXI错误拍数。
      * @{
      */
     input              I_data_valid,
     output             I_data_ready,
-    /** @} */
-
-    /**
-     * @name 行生产消费接口
-     * @brief produced_row由PS发布，consumed_row返回PL已释放的源图行数。
-     * @details 两个计数器均为当前帧内从0开始的单调行计数，不是物理槽号。
-     * @{
-     */
-    input      [31:0]  produced_row,
-    output     [31:0]  consumed_row,
+    input      [31:0]  input_addr,
+    input      [28:0]  input_len,
+    output     [31:0]  completed_desc,
+    output             dma_idle,
+    output             dma_fault,
+    output     [31:0]  axi_err_count,
     /** @} */
 
     /**
@@ -116,7 +103,6 @@ module PL_v2 #(
     output     [3:0]   m_axi_ddr_AWCACHE,
     output     [2:0]   m_axi_ddr_AWPROT,
     output     [3:0]   m_axi_ddr_AWQOS,
-    output     [0:0]   m_axi_ddr_AWUSER,
     output             m_axi_ddr_AWVALID,
     input              m_axi_ddr_AWREADY,
     /** @} */
@@ -129,12 +115,10 @@ module PL_v2 #(
     output     [63:0]  m_axi_ddr_WDATA,
     output     [7:0]   m_axi_ddr_WSTRB,
     output             m_axi_ddr_WLAST,
-    output     [0:0]   m_axi_ddr_WUSER,
     output             m_axi_ddr_WVALID,
     input              m_axi_ddr_WREADY,
     input      [0:0]   m_axi_ddr_BID,
     input      [1:0]   m_axi_ddr_BRESP,
-    input      [0:0]   m_axi_ddr_BUSER,
     input              m_axi_ddr_BVALID,
     output             m_axi_ddr_BREADY,
     /** @} */
@@ -153,7 +137,6 @@ module PL_v2 #(
     output     [3:0]   m_axi_ddr_ARCACHE,
     output     [2:0]   m_axi_ddr_ARPROT,
     output     [3:0]   m_axi_ddr_ARQOS,
-    output     [0:0]   m_axi_ddr_ARUSER,
     output             m_axi_ddr_ARVALID,
     input              m_axi_ddr_ARREADY,
     /** @} */
@@ -161,13 +144,13 @@ module PL_v2 #(
     /**
      * @name AXI读数据通道
      * @brief 将外部64-bit返回数据及响应传入预处理模块，背压反向透传。
+     * @details 顶层省略未使用的AXI USER信号，使SmartConnect按0位推导。
      * @{
      */
     input      [0:0]   m_axi_ddr_RID,
     input      [63:0]  m_axi_ddr_RDATA,
     input      [1:0]   m_axi_ddr_RRESP,
     input              m_axi_ddr_RLAST,
-    input      [0:0]   m_axi_ddr_RUSER,
     input              m_axi_ddr_RVALID,
     output             m_axi_ddr_RREADY
     /** @} */
@@ -190,25 +173,25 @@ wire         image_data_ready;
  */
 wire [3:0]   class_idx;
 wire [404:0] lenet_dbg_bus;
+wire         class_valid;
 /** @} */
 
 /**
- * @brief 将DDR环形行缓冲中的图片预处理为28行灰度数据。
- * @details AXI各通道按名称直接透传；图像行输出接收LeNet背压，
- *          PS发布produced_row，预处理控制器接收整帧请求并更新consumed_row。
+ * @brief 按PS提交的pbuf描述符读取图片并预处理为28行灰度数据。
+ * @details 配置、描述符和完成计数直接连接顶层端口，AXI各通道按名称透传；
+ *          图像行输出接收LeNet输入ready形成的反向背压。
  */
-preprocessing_v2 #(
-    .DDR_BASE_ADDR  (DDR_BASE_ADDR),
-    .D_CACHE_BASE   (D_CACHE_BASE),
-    .ROW_SLOT_STRIDE(ROW_SLOT_STRIDE),
-    .ROW_RING_DEPTH (ROW_RING_DEPTH)
-) u_preprocessing_v2 (
+preprocessing_v2 u_preprocessing_v2 (
     .clk              (clk),
     .rstn             (rstn),
     .I_data_valid     (I_data_valid),
     .I_data_ready     (I_data_ready),
-    .produced_row     (produced_row),
-    .consumed_row     (consumed_row), ///< PL释放行槽后将最新消费计数返回PS。
+    .input_addr       (input_addr),
+    .input_len        (input_len),
+    .completed_desc   (completed_desc), ///< PS仅在该计数递增后释放对应pbuf。
+    .dma_idle         (dma_idle),
+    .dma_fault        (dma_fault),
+    .axi_err_count    (axi_err_count),
     .DATA_LINE        (image_data),
     .O_data_valid     (image_data_valid),
     .O_data_ready     (image_data_ready), ///< LeNet的输入ready反向控制预处理行输出。
@@ -222,19 +205,19 @@ preprocessing_v2 #(
     .m_axi_ddr_AWCACHE(m_axi_ddr_AWCACHE),
     .m_axi_ddr_AWPROT (m_axi_ddr_AWPROT),
     .m_axi_ddr_AWQOS  (m_axi_ddr_AWQOS),
-    .m_axi_ddr_AWUSER (m_axi_ddr_AWUSER),
+    .m_axi_ddr_AWUSER (),
     .m_axi_ddr_AWVALID(m_axi_ddr_AWVALID),
     .m_axi_ddr_AWREADY(m_axi_ddr_AWREADY),
 
     .m_axi_ddr_WDATA  (m_axi_ddr_WDATA),
     .m_axi_ddr_WSTRB  (m_axi_ddr_WSTRB),
     .m_axi_ddr_WLAST  (m_axi_ddr_WLAST),
-    .m_axi_ddr_WUSER  (m_axi_ddr_WUSER),
+    .m_axi_ddr_WUSER  (),
     .m_axi_ddr_WVALID (m_axi_ddr_WVALID),
     .m_axi_ddr_WREADY (m_axi_ddr_WREADY),
     .m_axi_ddr_BID    (m_axi_ddr_BID),
     .m_axi_ddr_BRESP  (m_axi_ddr_BRESP),
-    .m_axi_ddr_BUSER  (m_axi_ddr_BUSER),
+    .m_axi_ddr_BUSER  (1'b0),
     .m_axi_ddr_BVALID (m_axi_ddr_BVALID),
     .m_axi_ddr_BREADY (m_axi_ddr_BREADY),
 
@@ -247,7 +230,7 @@ preprocessing_v2 #(
     .m_axi_ddr_ARCACHE(m_axi_ddr_ARCACHE),
     .m_axi_ddr_ARPROT (m_axi_ddr_ARPROT),
     .m_axi_ddr_ARQOS  (m_axi_ddr_ARQOS),
-    .m_axi_ddr_ARUSER (m_axi_ddr_ARUSER),
+    .m_axi_ddr_ARUSER (),
     .m_axi_ddr_ARVALID(m_axi_ddr_ARVALID),
     .m_axi_ddr_ARREADY(m_axi_ddr_ARREADY),
 
@@ -255,7 +238,7 @@ preprocessing_v2 #(
     .m_axi_ddr_RDATA  (m_axi_ddr_RDATA),
     .m_axi_ddr_RRESP  (m_axi_ddr_RRESP),
     .m_axi_ddr_RLAST  (m_axi_ddr_RLAST),
-    .m_axi_ddr_RUSER  (m_axi_ddr_RUSER),
+    .m_axi_ddr_RUSER  (1'b0),
     .m_axi_ddr_RVALID (m_axi_ddr_RVALID),
     .m_axi_ddr_RREADY (m_axi_ddr_RREADY)
 );
@@ -285,7 +268,7 @@ LeNet_top #(
     .result_q    (class_idx),
     .valid_debug (valid_debug),
     .ready_debug (ready_debug),
-    .O_data_valid(O_data_valid),
+    .O_data_valid(class_valid),
     .O_data_ready(O_data_ready),
     .dbg_bus     (lenet_dbg_bus)
 );
@@ -294,6 +277,7 @@ LeNet_top #(
  * @brief 分类编号零扩展至原GPIO宽度，调试总线保留原位段。
  */
 assign result_q = {6'd0, class_idx}; ///< 分类编号为二进制索引，不是one-hot编码。
+assign O_data_valid = class_valid && !dma_fault; ///< 发生DMA故障的帧不能返回有效分类。
 assign dbg_bus  = {lenet_dbg_bus, 30'd0}; ///< 低30位保留，高405位直接连接LeNet。
 
 endmodule
